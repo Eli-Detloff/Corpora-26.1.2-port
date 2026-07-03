@@ -21,6 +21,7 @@ public class ModCreativeModeTabs {
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.BROKEN_SHELL);
                         output.accept(ModBlocks.SERVER_BLOCK);
+                        output.accept(ModItems.SHELL_ITEM);
                     })
 
 

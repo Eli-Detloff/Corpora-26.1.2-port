@@ -20,6 +20,9 @@
 		],
 		"fabric-datagen": [
 			"corpora.modid.CorporaDataGenerator"
+		],
+		"client":[
+			"corpora.modid.CorporaClient"
 		]
 	},
 	"mixins": [

@@ -1,5 +1,6 @@
 {
   "item.corpora.broken_shell": "Broken Shell",
+  "item.corpora.shell_item": "Shell",
   "creative.corpora.corpora_item_tab": "Corpora Items",
   "block.corpora.server_block": "Server"
 }

@@ -15,6 +15,8 @@ import java.util.function.Function;
 public class ModItems {
 
     public static final Item BROKEN_SHELL = registerItem("broken_shell", Item::new);
+    public static final Item SHELL_ITEM = registerItem("shell_item", ShellItem::new);
+
 
 
     public static Item registerItem(String name, Function<Item.Properties, Item> function){
