@@ -19,7 +19,7 @@ public class EntityRegistryState extends SavedData {
     public EntityRegistryState() {}
 
     public EntityRegistryState(Map<UUID, ShellDataComponent> map) {
-        this.shellMap = map;
+        this.shellMap = new HashMap<>(map);
     }
 
     public static EntityRegistryState get(ServerLevel level) {
@@ -35,9 +35,8 @@ public class EntityRegistryState extends SavedData {
     }
 
     public void put(ShellDataComponent shell) {
-        if (shell.uuid() == null) {
-            return;
-        }
+        if (shell == null || shell.uuid() == null) return;
+
         shellMap.put(shell.uuid(), shell);
         setDirty();
     }
@@ -84,17 +83,15 @@ public class EntityRegistryState extends SavedData {
 
 
     public Map<UUID, ShellDataComponent> saveStorage() {
-        return shellMap;
+        return new HashMap<>(shellMap);
     }
 
     public static final Codec<EntityRegistryState> CODEC =
-            Codec.unboundedMap(
-                    UUIDUtil.STRING_CODEC,
-                    ShellDataComponent.CODEC
-            ).xmap(
-                    EntityRegistryState::new,
-                    EntityRegistryState::saveStorage
-            );
+            Codec.unboundedMap(UUIDUtil.STRING_CODEC, ShellDataComponent.CODEC)
+                    .xmap(
+                            map -> new EntityRegistryState(new HashMap<>(map)),
+                            EntityRegistryState::saveStorage
+                    );
 
     private static final SavedDataType<EntityRegistryState> TYPE = new SavedDataType<>(
             Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "saved_block_data"), // The unique name for this saved data.

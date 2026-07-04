@@ -12,6 +12,15 @@ public record ServerComponent (
      BlockPos pos,
      ResourceKey<Level> dimension
 ){
+    public ServerComponent {
+        if (pos == null)
+            throw new IllegalArgumentException("pos is null");
+
+        if (dimension == null)
+            throw new IllegalArgumentException("dimension is null");
+    }
+
+
     public static final Codec<ServerComponent> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                     // Up to 16 fields can be declared here
                     BlockPos.CODEC.fieldOf("pos").forGetter(ServerComponent::pos),

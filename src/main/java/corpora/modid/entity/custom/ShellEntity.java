@@ -86,6 +86,8 @@ public class ShellEntity extends Animal {
                 health
         );
 
+
+
         state.put(data);
     }
 
@@ -166,7 +168,7 @@ public class ShellEntity extends Animal {
             this.level().addFreshEntity(itemEntity);
 
 
-            ServerPlayer ownerPlayer = (ServerPlayer) this.level().getPlayerByUUID(Objects.requireNonNull(this.get(ModDataComponents.SHELL_OWNER_COMPONENT)));
+            ServerPlayer ownerPlayer = (ServerPlayer) this.level().getPlayerByUUID(this.get(ModDataComponents.SHELL_OWNER_COMPONENT));
 
             if (ownerPlayer != null) {
                 ownerPlayer.sendSystemMessage(

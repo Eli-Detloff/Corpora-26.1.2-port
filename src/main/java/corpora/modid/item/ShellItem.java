@@ -82,6 +82,8 @@ public class ShellItem extends Item {
                 assert context.getPlayer() != null;
                 Player player = context.getPlayer();
                 entity.setComponent(ModDataComponents.SHELL_OWNER_COMPONENT, player.getUUID());
+                Corpora.LOGGER.info("Owner set to: {}",
+                        entity.get(ModDataComponents.SHELL_OWNER_COMPONENT));
                 double dx = player.getX() - entity.getX();
                 double dz = player.getZ() - entity.getZ();
 

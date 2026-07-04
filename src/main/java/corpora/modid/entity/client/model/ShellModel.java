@@ -1,6 +1,7 @@
 package corpora.modid.entity.client.model;
 
 import corpora.modid.Corpora;
+import corpora.modid.entity.client.render.ShellEntityRenderState;
 import net.minecraft.client.model.EntityModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.model.geom.ModelPart;
@@ -9,7 +10,7 @@ import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
-public class ShellModel extends EntityModel<LivingEntityRenderState> {
+public class ShellModel extends EntityModel<ShellEntityRenderState> {
 
 	public static final ModelLayerLocation LAYER_LOCATION =
 			new ModelLayerLocation(
