@@ -45,7 +45,7 @@ public class MyServerComponent implements ServerComponent {
         if (this.serverDimension != null) {
             output.putString(
                     "serverDimension",
-                    this.serverDimension.toString()
+                    this.serverDimension.identifier().toString()
             );
         }
     }

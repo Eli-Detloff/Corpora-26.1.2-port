@@ -1,0 +1,10 @@
+{
+    "pack": {
+        "name": "corpora ui origin",
+        "id": "uiorigin",
+        "min_format": 101.1,
+        "max_format": 101.1,
+        "version": "1.0.0",
+        "description": "by ColbyJack22"
+    }
+}

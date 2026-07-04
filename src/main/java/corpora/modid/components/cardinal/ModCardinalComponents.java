@@ -8,10 +8,8 @@ import corpora.modid.components.cardinal.components.MyShellOwnerComponent;
 import corpora.modid.components.cardinal.interfaces.CurrentShellComponent;
 import corpora.modid.components.cardinal.interfaces.ServerComponent;
 import corpora.modid.components.cardinal.interfaces.ShellOwnerComponent;
-import corpora.modid.entity.custom.ShellEntity;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.player.Player;
 import org.ladysnake.cca.api.v3.component.ComponentKey;
 import org.ladysnake.cca.api.v3.component.ComponentRegistry;
 import org.ladysnake.cca.api.v3.entity.EntityComponentFactoryRegistry;
@@ -34,7 +32,9 @@ public class ModCardinalComponents implements EntityComponentInitializer {
         // Correct order: Register for the base class first
 
 
-        registry.registerFor(ShellEntity.class, SHELL_OWNER_COMPONENT, entity -> new MyShellOwnerComponent());
+        registry.registerFor(Entity.class, SERVERCOMP, entity -> new MyServerComponent());
+        registry.registerFor(Entity.class, SHELL_OWNER_COMPONENT, entity -> new MyShellOwnerComponent());
+        registry.registerFor(Entity.class, CURRENT_SHELL_COMPONENT, entity -> new MyCurrentShellComponent());
 
         // Correct signature for 1.21.1 players:
         registry.registerForPlayers(SERVERCOMP, player -> new MyServerComponent(), RespawnCopyStrategy.ALWAYS_COPY);

@@ -8,6 +8,8 @@ import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.InteractionResult;
@@ -47,14 +49,14 @@ public class ShellItem extends Item {
 
             Identifier myOriginId = Identifier.fromNamespaceAndPath("uiorigin", "ui_origin");
 
-//            boolean result = component.getOrigins()
-//                    .values()
-//                    .stream()
-//                    .anyMatch(origin -> origin.getIdentifier().equals(myOriginId));
-//
-//            if (!result) {
-//                return InteractionResult.FAIL;
-//            }
+            boolean result = component.getOrigins()
+                    .values()
+                    .stream()
+                    .anyMatch(origin -> origin.getIdentifier().equals(myOriginId));
+
+            if (!result) {
+                return InteractionResult.FAIL;
+            }
 
 
             ItemStack itemStack = context.getItemInHand();
@@ -90,6 +92,12 @@ public class ShellItem extends Item {
                 entity.setYRot(yaw);
                 entity.setYBodyRot(yaw);
                 entity.setYHeadRot(yaw); //make mob face you
+                if (itemStack.getCustomName() != null){
+                    entity.setCustomName(itemStack.getCustomName());
+                }else {
+                    entity.setCustomName(Component.literal("Shell"));
+                }
+
             }
 
             itemStack.shrink(1);

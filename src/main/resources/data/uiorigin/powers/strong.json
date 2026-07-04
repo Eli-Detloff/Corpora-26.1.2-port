@@ -1,0 +1,20 @@
+{
+  "name": "Shell Form",
+  "description": "A body, while more limited, helps keep you grounded. (gain slowness when piloting shell, but remove weakness)",
+  "hidden": false,
+  "type": "origins:multiple",
+  "effects": {
+    "type": "origins:action_over_time",
+    "entity_action": {
+      "type": "origins:execute_command",
+      "command": "effect give @s minecraft:slowness 3 0 true"
+    },
+    "interval": 10,
+    "condition": {
+      "type": "origins:resource",
+      "resource": "uiorigin:check_status",
+      "comparison": "==",
+      "compare_to": 1
+    }
+  }
+}

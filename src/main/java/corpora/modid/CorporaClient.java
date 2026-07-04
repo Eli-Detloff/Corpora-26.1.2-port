@@ -3,9 +3,16 @@ package corpora.modid;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.client.model.ModEntityModelLayers;
 import corpora.modid.entity.client.render.ShellRenderer;
+import corpora.modid.gui.ShellGui;
+import corpora.modid.networking.custom.ShellScreenS2CPacket;
+import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.network.chat.Component;
+
+import java.util.List;
 
 public class CorporaClient implements ClientModInitializer {
     @Override
@@ -14,5 +21,20 @@ public class CorporaClient implements ClientModInitializer {
         ModEntityModelLayers.registerModelLayers();
         EntityRenderers.register(ModEntities.SHELL, ShellRenderer::new);
 
+
+        //packets
+        ClientPlayNetworking.registerGlobalReceiver(ShellScreenS2CPacket.ID,
+                (payload, context) -> {
+
+
+                    List<ShellDataComponent> shells = payload.shells();
+
+                    if (shells.isEmpty()) {
+                        context.player().sendSystemMessage(Component.nullToEmpty("List empty"));
+                        return;
+                    }
+                    context.client().setScreen(new ShellGui(shells));
+
+                });
     }
 }

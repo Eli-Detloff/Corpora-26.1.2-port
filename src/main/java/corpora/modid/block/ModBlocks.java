@@ -1,8 +1,7 @@
 package corpora.modid.block;
 
 import corpora.modid.Corpora;
-import corpora.modid.CorporaDataGenerator;
-import corpora.modid.block.custom.serverBlock;
+import corpora.modid.block.custom.ServerBlock;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -17,7 +16,7 @@ import java.util.function.Function;
 public class ModBlocks {
 
     public static final Block SERVER_BLOCK = registerBlock("server_block",
-            properties -> new serverBlock(properties.strength(4f)));
+            properties -> new ServerBlock(properties.strength(4f)));
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
         Block toRegister = function.apply(BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, Identifier.fromNamespaceAndPath(Corpora.MOD_ID, name))));
