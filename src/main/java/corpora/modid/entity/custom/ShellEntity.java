@@ -1,6 +1,6 @@
 package corpora.modid.entity.custom;
 
-import corpora.modid.components.ModDataComponents;
+import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.item.ModItems;
 import corpora.modid.util.EntityRegistryState;
 import corpora.modid.util.dataTypes.ShellDataComponent;
@@ -75,7 +75,7 @@ public class ShellEntity extends Animal {
 
         ShellDataComponent data = new ShellDataComponent(
                 this.getUUID(),
-                this.get(ModDataComponents.SHELL_OWNER_COMPONENT),
+                ModCardinalComponents.SHELL_OWNER_COMPONENT.get(this).get(),
                 this.blockPosition(),
                 this.getYRot(),
                 this.getXRot(),
@@ -168,7 +168,7 @@ public class ShellEntity extends Animal {
             this.level().addFreshEntity(itemEntity);
 
 
-            ServerPlayer ownerPlayer = (ServerPlayer) this.level().getPlayerByUUID(this.get(ModDataComponents.SHELL_OWNER_COMPONENT));
+            ServerPlayer ownerPlayer = (ServerPlayer) this.level().getPlayerByUUID(ModCardinalComponents.SHELL_OWNER_COMPONENT.get(this).get());
 
             if (ownerPlayer != null) {
                 ownerPlayer.sendSystemMessage(
@@ -188,7 +188,7 @@ public class ShellEntity extends Animal {
         }
 
 
-        if (!Objects.equals(this.get(ModDataComponents.SHELL_OWNER_COMPONENT), player.getUUID())) {
+        if (!ModCardinalComponents.SHELL_OWNER_COMPONENT.get(this).get().equals(player.getUUID())) {
             return InteractionResult.PASS;
         }
 

@@ -1,7 +1,7 @@
 package corpora.modid.item;
 
 import corpora.modid.Corpora;
-import corpora.modid.components.ModDataComponents;
+import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.entity.ModEntities;
 import io.github.apace100.origins.component.OriginComponent;
 import io.github.apace100.origins.origin.Origin;
@@ -81,9 +81,7 @@ public class ShellItem extends Item {
             if (entity != null) {
                 assert context.getPlayer() != null;
                 Player player = context.getPlayer();
-                entity.setComponent(ModDataComponents.SHELL_OWNER_COMPONENT, player.getUUID());
-                Corpora.LOGGER.info("Owner set to: {}",
-                        entity.get(ModDataComponents.SHELL_OWNER_COMPONENT));
+                ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());
                 double dx = player.getX() - entity.getX();
                 double dz = player.getZ() - entity.getZ();
 

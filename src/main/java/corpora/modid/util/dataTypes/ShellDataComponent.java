@@ -25,27 +25,6 @@ public record ShellDataComponent(
         String name,
         float health
 ) {
-
-    // ---------------------------
-    // SAFETY: prevent null fields
-    // ---------------------------
-    public ShellDataComponent {
-            if (uuid == null) throw new IllegalStateException("uuid cannot be null");
-
-            if (owner == null) {
-                owner = uuid;
-            }
-
-            if (pos == null) throw new IllegalStateException("pos cannot be null");
-            if (dimension == null) throw new IllegalStateException("dimension cannot be null");
-
-            if (name == null) name = "";
-
-    }
-
-    // ---------------------------
-    // NETWORK STREAM CODEC
-    // ---------------------------
     public static final StreamCodec<RegistryFriendlyByteBuf, ShellDataComponent> STREAM_CODEC =
             StreamCodec.ofMember(
                     (value, buf) -> {

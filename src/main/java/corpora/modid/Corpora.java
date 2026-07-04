@@ -1,7 +1,7 @@
 package corpora.modid;
 
 import corpora.modid.block.ModBlocks;
-import corpora.modid.components.ModDataComponents;
+import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.creativemodetab.ModCreativeModeTabs;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.item.ModItems;
@@ -18,12 +18,12 @@ public class Corpora implements ModInitializer {
 
 	@Override
 	public void onInitialize() {
-		ModDataComponents.registerModComponents();
 		ModItems.registerModItems();
 		ModCreativeModeTabs.registerModCreativeModeTabs();
 		ModBlocks.registerModBlocks();
 		ModEntities.registerModEntityTypes();
 		ModEntities.registerAttributes();
+		ModCardinalComponents.register();
 
 
 	}
