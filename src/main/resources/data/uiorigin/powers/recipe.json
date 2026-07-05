@@ -7,35 +7,26 @@
   "server": {
     "type": "origins:recipe",
     "recipe": {
-      "id": "uiorigin:server_crafting",
+      "id": "origins:recipe/server_crafting",
       "type": "minecraft:crafting_shaped",
       "pattern": [
-        "###",
-        "C.C",
-        "###"
+        "III",
+        "CRC",
+        "III"
       ],
       "key": {
-        "#": {
-          "item": "minecraft:iron_block"
-        },
-        "C": {
-          "item": "minecraft:copper_block"
-        },
-        ".": {
-          "item": "minecraft:redstone_block"
-        }
+        "I": ["minecraft:iron_block"],
+        "C": ["minecraft:copper_block"],
+        "R": ["minecraft:redstone_block"]
       },
-      "result": {
-        "item": "corpora:server_block",
-        "count": 1
-      }
+      "result": "corpora:server_block"
     }
   },
 
   "shell": {
     "type": "origins:recipe",
     "recipe": {
-      "id": "uiorigin:shell_crafting",
+      "id": "origins:recipe/shell_crafting",
       "type": "minecraft:crafting_shaped",
       "pattern": [
         "C#C",
@@ -43,27 +34,18 @@
         "C#C"
       ],
       "key": {
-        "#": {
-          "item": "minecraft:iron_block"
-        },
-        "C": {
-          "item": "minecraft:copper_ingot"
-        },
-        ".": {
-          "item": "minecraft:redstone_block"
-        }
+        "#": ["minecraft:iron_block"],
+        "C": ["minecraft:copper_ingot"],
+        ".": ["minecraft:redstone_block"]
       },
-      "result": {
-        "item": "corpora:shell_item",
-        "count": 1
-      }
+      "result": "corpora:shell_item"
     }
   },
 
   "shell_broken": {
     "type": "origins:recipe",
     "recipe": {
-      "id": "uiorigin:shell_repair_crafting",
+      "id": "origins:recipe/shell_repair_crafting",
       "type": "minecraft:crafting_shaped",
       "pattern": [
         "###",
@@ -71,17 +53,10 @@
         "###"
       ],
       "key": {
-        "#": {
-          "item": "minecraft:iron_ingot"
-        },
-        ".": {
-          "item": "corpora:broken_shell"
-        }
+        "#": ["minecraft:iron_ingot"],
+        ".": ["corpora:broken_shell"]
       },
-      "result": {
-        "item": "corpora:shell_item",
-        "count": 1
-      }
+      "result": "corpora:shell_item"
     }
   }
 }
