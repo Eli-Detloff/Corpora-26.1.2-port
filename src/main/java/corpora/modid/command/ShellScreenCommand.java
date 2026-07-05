@@ -51,6 +51,7 @@ public class ShellScreenCommand {
                 .anyMatch(origin -> origin.getIdentifier().equals(myOriginId));
 
         if (!result) {
+            Corpora.LOGGER.info("wrong origin for tp");
             return 0;
         }
 
@@ -164,7 +165,7 @@ public class ShellScreenCommand {
                 (dispatcher, registryAccess, environment) ->
                         dispatcher.register(
                                 Commands.literal("list_shells")
-                                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_OWNER))
+                                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                                         .executes(ctx -> execute(ctx.getSource()))
                         )
         );
