@@ -28,6 +28,7 @@ public class ShellGui extends Screen {
     protected void init() {
     }
 
+
     public void extractRenderState(GuiGraphicsExtractor graphics,
                                    int mouseX,
                                    int mouseY,
@@ -47,7 +48,7 @@ public class ShellGui extends Screen {
                 title,
                 centerX - titleWidth / 2,
                 20,
-                0xFFFFFF,
+                0xFFFFFFFF,
                 false
         );
 
@@ -69,7 +70,7 @@ public class ShellGui extends Screen {
 
             graphics.fill(x, y, x + boxWidth, y + 20, color);
 
-            String dimension = shell.dimension().toString()
+            String dimension = shell.dimension().identifier().toString()
                     .replace("minecraft:", "");
 
             String pos =
@@ -79,10 +80,10 @@ public class ShellGui extends Screen {
 
             graphics.text(
                     font,
-                    shell.name() + " (" + dimension + ") Pos:" + pos,
+                    shell.name() + " (" + dimension + ") Pos: " + pos,
                     x + 8,
                     y + 6,
-                    0xFFFFFF,
+                    0xFFFFFFFF,
                     false
             );
         }
