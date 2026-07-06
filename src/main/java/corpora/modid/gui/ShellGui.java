@@ -7,16 +7,15 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.TextColor;
 
 import java.util.List;
 
 
 
 /*
-* The gui used to select which shell.
-* just good enough to stay :)
-* */
+ * The gui used to select which shell.
+ * just good enough to stay :)
+ * */
 
 public class ShellGui extends Screen {
 
@@ -85,11 +84,11 @@ public class ShellGui extends Screen {
 
             //color based on dimension
             int textColor = 0xFFFFFFFF;
-            if(dimension.equals("overworld")){
+            if (dimension.equals("overworld")) {
                 textColor = 0xFF227219;
-            }else if(dimension.equals("the_nether")){
+            } else if (dimension.equals("the_nether")) {
                 textColor = 0xFF8D0A0A;
-            }else if(dimension.equals("the_end")){
+            } else if (dimension.equals("the_end")) {
                 textColor = 0xFF710A8D;
             }
 

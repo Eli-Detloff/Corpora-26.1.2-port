@@ -8,7 +8,6 @@ import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
 import net.minecraft.core.BlockPos;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerPlayer;
 

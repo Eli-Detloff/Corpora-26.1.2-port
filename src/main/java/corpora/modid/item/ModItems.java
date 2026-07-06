@@ -11,6 +11,7 @@ import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
 
 import java.util.function.Function;
+
 /*
  * Credit to https://www.youtube.com/@ModdingByKaupenjoe
  * */

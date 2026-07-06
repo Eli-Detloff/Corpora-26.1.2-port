@@ -26,10 +26,10 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.ArrayList;
 
 /*
-* One of the largets checks.
-* Primarily in place to act as the medium between datapack and mod,
-* but also handles all the basic checks before even attempting to tp
-* */
+ * One of the largets checks.
+ * Primarily in place to act as the medium between datapack and mod,
+ * but also handles all the basic checks before even attempting to tp
+ * */
 
 
 public class ShellScreenCommand {

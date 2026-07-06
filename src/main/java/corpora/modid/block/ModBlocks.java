@@ -15,8 +15,8 @@ import net.minecraft.world.level.block.state.BlockBehaviour;
 import java.util.function.Function;
 
 /*
-* Credit to https://www.youtube.com/@ModdingByKaupenjoe
-* */
+ * Credit to https://www.youtube.com/@ModdingByKaupenjoe
+ * */
 
 
 public class ModBlocks {

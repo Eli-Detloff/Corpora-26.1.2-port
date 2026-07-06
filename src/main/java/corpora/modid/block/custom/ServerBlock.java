@@ -28,12 +28,11 @@ import org.jspecify.annotations.Nullable;
 
 
 /*
-* This is a custom block used in game as the "server".
-* It really only acts as a grounding point and a redstone powered block (I just copied over the lamp code and added sound effects from the beacon)
-* Can be used in order to set the cardinal component and claim it as your own.
-* Any number of players can use a single server
-* */
-
+ * This is a custom block used in game as the "server".
+ * It really only acts as a grounding point and a redstone powered block (I just copied over the lamp code and added sound effects from the beacon)
+ * Can be used in order to set the cardinal component and claim it as your own.
+ * Any number of players can use a single server
+ * */
 
 
 public class ServerBlock extends Block {

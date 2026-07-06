@@ -33,7 +33,6 @@ public class ShellTeleportHandler {
         }
 
 
-
         if (ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get() != null) {
             ShellEntity entity =
                     new ShellEntity(ModEntities.SHELL, player.level());

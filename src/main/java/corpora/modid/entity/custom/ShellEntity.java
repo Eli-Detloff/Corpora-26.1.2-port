@@ -25,9 +25,9 @@ import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
 /*
-* The entity you "swap" with.
-* Can be picked up and carries name/inventory from player when swapped to/from
-* */
+ * The entity you "swap" with.
+ * Can be picked up and carries name/inventory from player when swapped to/from
+ * */
 
 
 public class ShellEntity extends Animal {
