@@ -2,6 +2,7 @@ package corpora.modid.util.config;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
+import corpora.modid.Corpora;
 import net.fabricmc.loader.api.FabricLoader;
 
 import java.io.IOException;
@@ -28,7 +29,7 @@ public class ConfigManager {
                         ModConfig.class
                 );
             } catch (IOException e) {
-                e.printStackTrace();
+                Corpora.LOGGER.info("config: {}", String.valueOf(e));
             }
         }
 
@@ -45,7 +46,7 @@ public class ConfigManager {
                     GSON.toJson(config)
             );
         } catch (IOException e) {
-            e.printStackTrace();
+            Corpora.LOGGER.info("config: {}", String.valueOf(e));
         }
     }
 
