@@ -4,7 +4,6 @@ import com.mojang.serialization.MapCodec;
 import corpora.modid.Corpora;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import io.github.apace100.origins.component.OriginComponent;
-import io.github.apace100.origins.origin.Origin;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.resources.Identifier;
@@ -26,12 +25,24 @@ import net.minecraft.world.level.redstone.Orientation;
 import net.minecraft.world.phys.BlockHitResult;
 import org.jspecify.annotations.Nullable;
 
+
+
+/*
+* This is a custom block used in game as the "server".
+* It really only acts as a grounding point and a redstone powered block (I just copied over the lamp code and added sound effects from the beacon)
+* Can be used in order to set the cardinal component and claim it as your own.
+* Any number of players can use a single server
+* */
+
+
+
 public class ServerBlock extends Block {
 
     public static final MapCodec<ServerBlock> CODEC = simpleCodec(ServerBlock::new);
     public static final BooleanProperty LIT = RedstoneTorchBlock.LIT;
 
     private static final int SOUND_LOOP_TICKS = 40;
+
 
     public ServerBlock(BlockBehaviour.Properties properties) {
         super(properties);
@@ -43,19 +54,11 @@ public class ServerBlock extends Block {
         return CODEC;
     }
 
-    // ------------------------------------------------------------
-    // Placement
-    // ------------------------------------------------------------
-
     @Override
     public BlockState getStateForPlacement(BlockPlaceContext context) {
         boolean powered = context.getLevel().hasNeighborSignal(context.getClickedPos());
         return this.defaultBlockState().setValue(LIT, powered);
     }
-
-    // ------------------------------------------------------------
-    // Redstone handling (FIXED)
-    // ------------------------------------------------------------
 
     @Override
     protected void neighborChanged(
@@ -75,15 +78,10 @@ public class ServerBlock extends Block {
             level.setBlock(pos, state.setValue(LIT, powered), 2);
 
             if (powered) {
-                // start loop immediately
                 level.scheduleTick(pos, this, 1);
             }
         }
     }
-
-    // ------------------------------------------------------------
-    // Looping sound tick
-    // ------------------------------------------------------------
 
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
@@ -106,19 +104,13 @@ public class ServerBlock extends Block {
         level.scheduleTick(pos, this, SOUND_LOOP_TICKS);
     }
 
-    // ------------------------------------------------------------
-    // Block state definition
-    // ------------------------------------------------------------
-
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         builder.add(LIT);
     }
 
-    // ------------------------------------------------------------
-    // Origin check (unchanged logic)
-    // ------------------------------------------------------------
 
+    //custom origin check to stop non ui_origin players from using it and keep data contained/clean
     public static boolean isMyOrigin(Player player) {
         OriginComponent component = io.github.apace100.origins.registry.ModComponents.ORIGIN.get(player);
 
@@ -129,10 +121,6 @@ public class ServerBlock extends Block {
                 .stream()
                 .anyMatch(origin -> origin.getIdentifier().equals(myOriginId));
     }
-
-    // ------------------------------------------------------------
-    // Interaction logic (unchanged behavior, cleaned slightly)
-    // ------------------------------------------------------------
 
     @Override
     protected InteractionResult useWithoutItem(

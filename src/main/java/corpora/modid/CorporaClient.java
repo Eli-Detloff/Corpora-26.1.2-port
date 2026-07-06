@@ -8,7 +8,6 @@ import corpora.modid.networking.custom.ShellScreenS2CPacket;
 import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
-import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 

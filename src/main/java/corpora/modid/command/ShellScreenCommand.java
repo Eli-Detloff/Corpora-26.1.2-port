@@ -25,6 +25,13 @@ import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.ArrayList;
 
+/*
+* One of the largets checks.
+* Primarily in place to act as the medium between datapack and mod,
+* but also handles all the basic checks before even attempting to tp
+* */
+
+
 public class ShellScreenCommand {
 
     private static int execute(CommandSourceStack source) {
@@ -34,11 +41,10 @@ public class ShellScreenCommand {
             return 0;
         }
 
-
-
-        //return if origin is not ui
         OriginComponent component = ModComponents.ORIGIN.get(player);
 
+
+        //check player origin
         for (Origin origin : component.getOrigins().values()) {
             Corpora.LOGGER.info("Origin found: {}", origin.getIdentifier());
         }
@@ -55,20 +61,17 @@ public class ShellScreenCommand {
             return 0;
         }
 
-
-        // Only get shells from the player's current dimension
         EntityRegistryState state = EntityRegistryState.get(player.level());
         ArrayList<ShellDataComponent> allShells = new ArrayList<>(state.getAll());
 
-        // Only keep shells owned by this player
         allShells.removeIf(shell ->
                 !shell.owner().equals(player.getUUID())
         );
 
-
         BlockPos serverPos =
                 ModCardinalComponents.SERVERCOMP.get(player).getPos();
 
+        //check if server position is set
         if (serverPos == null) {
             player.sendSystemMessage(Component.literal("Server position is not set."));
             Corpora.LOGGER.info("SERVERPOSCOMP is null");
@@ -78,13 +81,14 @@ public class ShellScreenCommand {
         ResourceKey<Level> storedDimension =
                 ModCardinalComponents.SERVERCOMP.get(player).getDimension();
 
+        //check for server dimension
         if (storedDimension == null) {
             player.sendSystemMessage(Component.literal("Server dimension is not set."));
             Corpora.LOGGER.info("SERVERDIMCOMP is null");
             return 0;
         }
 
-        // Server block must be in the same dimension as the player
+        //stop cross dimension tp
         if (!storedDimension.equals(player.level().dimension())) {
             player.sendSystemMessage(Component.literal(
                     "Your server block is located in another dimension."
@@ -97,10 +101,10 @@ public class ShellScreenCommand {
             return 0;
         }
 
-        // Check the server block in the player's current world
         BlockState serverBlock =
                 player.level().getBlockState(serverPos);
 
+        //make sure block at location is still serverblock
         if (!(serverBlock.getBlock() instanceof ServerBlock)) {
             player.sendSystemMessage(Component.literal(
                     "Server block was destroyed or does not exist."
@@ -112,6 +116,7 @@ public class ShellScreenCommand {
             return 0;
         }
 
+        //make sure server is powered
         if (!serverBlock.getValue(ServerBlock.LIT)) {
             player.sendSystemMessage(Component.literal(
                     "Server block is not powered."
@@ -123,7 +128,7 @@ public class ShellScreenCommand {
             return 0;
         }
 
-        //distance check for player
+        //make sure server is within range
         if (!serverPos.closerToCenterThan(player.position(), ConfigManager.getConfig().serverBlockMaxRange)) {
             player.sendSystemMessage(Component.literal(
                     "Active Server is out of range"
@@ -138,8 +143,7 @@ public class ShellScreenCommand {
 
         allShells.removeIf(shell -> !shell.pos().closerThan(serverPos, ConfigManager.getConfig().serverBlockMaxRange));
 
-
-        //xp check
+        //make sure you have enough xp
         if (player.experienceLevel < ConfigManager.getConfig().tpExperienceLevelCost) {
             player.sendSystemMessage(Component.literal(
                     "Minimum cost of " + ConfigManager.getConfig().tpExperienceLevelCost + " levels to swap"

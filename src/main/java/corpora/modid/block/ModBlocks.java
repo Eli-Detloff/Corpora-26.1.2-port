@@ -11,14 +11,20 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+
 import java.util.function.Function;
+
+/*
+* Credit to https://www.youtube.com/@ModdingByKaupenjoe
+* */
+
 
 public class ModBlocks {
 
     public static final Block SERVER_BLOCK = registerBlock("server_block",
             properties -> new ServerBlock(properties
                     .strength(4f)
-                    .lightLevel(state -> state.getValue(ServerBlock.LIT) ? 10:0)
+                    .lightLevel(state -> state.getValue(ServerBlock.LIT) ? 10 : 0)
             ));
 
     private static Block registerBlock(String name, Function<BlockBehaviour.Properties, Block> function) {
@@ -34,7 +40,7 @@ public class ModBlocks {
     }
 
 
-    public static void registerModBlocks(){
+    public static void registerModBlocks() {
         Corpora.LOGGER.info("Registering Mod Blocks for " + Corpora.MOD_ID);
     }
 }

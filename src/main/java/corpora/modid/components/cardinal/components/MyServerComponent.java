@@ -35,7 +35,7 @@ public class MyServerComponent implements ServerComponent {
     public void writeData(ValueOutput output) {
 
         if (this.serverPos != null) {
-            output.putIntArray("serverPos", new int[] {
+            output.putIntArray("serverPos", new int[]{
                     this.serverPos.getX(),
                     this.serverPos.getY(),
                     this.serverPos.getZ()

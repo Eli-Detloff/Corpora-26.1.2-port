@@ -33,7 +33,7 @@ public record SelectShellC2SPayload(UUID shellId) implements CustomPacketPayload
         ServerPlayer player = context.player();
 
         context.server().execute(() -> {
-            new ShellTeleportHandler().ShellTeleport(player, context.server() ,payload.shellId());
+            new ShellTeleportHandler().ShellTeleport(player, context.server(), payload.shellId());
         });
     }
 }

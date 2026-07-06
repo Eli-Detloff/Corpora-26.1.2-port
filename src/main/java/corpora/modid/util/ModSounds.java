@@ -6,7 +6,9 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-
+/*
+ * Credit to https://www.youtube.com/@ModdingByKaupenjoe
+ * */
 public class ModSounds {
 
     public static final SoundEvent SERVER_BLOCK_RUN = registerSoundEvent("server_block_run");

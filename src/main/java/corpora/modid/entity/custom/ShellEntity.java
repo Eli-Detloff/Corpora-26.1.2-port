@@ -24,7 +24,11 @@ import net.minecraft.world.level.Level;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
-import java.util.Objects;
+/*
+* The entity you "swap" with.
+* Can be picked up and carries name/inventory from player when swapped to/from
+* */
+
 
 public class ShellEntity extends Animal {
 
@@ -85,7 +89,6 @@ public class ShellEntity extends Animal {
                 this.getName().getString(),
                 health
         );
-
 
 
         state.put(data);

@@ -8,7 +8,6 @@ import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.core.component.DataComponentType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
@@ -58,12 +57,12 @@ public class ShellItem extends Item {
                 return InteractionResult.FAIL;
             }
 
-
             ItemStack itemStack = context.getItemInHand();
             BlockPos blockPos = context.getClickedPos();
             Direction direction = context.getClickedFace();
             BlockState blockState = world.getBlockState(blockPos);
             BlockPos blockPos2;
+
             if (blockState.getCollisionShape(world, blockPos).isEmpty()) {
                 blockPos2 = blockPos;
             } else {
@@ -78,12 +77,15 @@ public class ShellItem extends Item {
                     blockPos2,
                     EntitySpawnReason.SPAWN_ITEM_USE,
                     true,
-                    !Objects.equals(blockPos, blockPos2) && direction == Direction.UP);
+                    !Objects.equals(blockPos, blockPos2) && direction == Direction.UP
+            );
 
             if (entity != null) {
                 assert context.getPlayer() != null;
                 Player player = context.getPlayer();
+
                 ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());
+
                 double dx = player.getX() - entity.getX();
                 double dz = player.getZ() - entity.getZ();
 
@@ -91,13 +93,13 @@ public class ShellItem extends Item {
 
                 entity.setYRot(yaw);
                 entity.setYBodyRot(yaw);
-                entity.setYHeadRot(yaw); //make mob face you
-                if (itemStack.getCustomName() != null){
+                entity.setYHeadRot(yaw);
+
+                if (itemStack.getCustomName() != null) {
                     entity.setCustomName(itemStack.getCustomName());
-                }else {
+                } else {
                     entity.setCustomName(Component.literal("Shell"));
                 }
-
             }
 
             itemStack.shrink(1);

@@ -29,14 +29,13 @@ public class ModCardinalComponents implements EntityComponentInitializer {
 
     @Override
     public void registerEntityComponentFactories(EntityComponentFactoryRegistry registry) {
-        // Correct order: Register for the base class first
 
-
+        //entity
         registry.registerFor(Entity.class, SERVERCOMP, entity -> new MyServerComponent());
         registry.registerFor(Entity.class, SHELL_OWNER_COMPONENT, entity -> new MyShellOwnerComponent());
         registry.registerFor(Entity.class, CURRENT_SHELL_COMPONENT, entity -> new MyCurrentShellComponent());
 
-        // Correct signature for 1.21.1 players:
+        //player
         registry.registerForPlayers(SERVERCOMP, player -> new MyServerComponent(), RespawnCopyStrategy.ALWAYS_COPY);
         registry.registerForPlayers(CURRENT_SHELL_COMPONENT, player -> new MyCurrentShellComponent(), RespawnCopyStrategy.NEVER_COPY);
     }

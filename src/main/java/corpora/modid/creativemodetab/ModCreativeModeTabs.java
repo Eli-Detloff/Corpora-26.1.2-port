@@ -11,7 +11,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 
-
+/*
+ * Credit to https://www.youtube.com/@ModdingByKaupenjoe
+ * */
 public class ModCreativeModeTabs {
 
     public static final CreativeModeTab CORPORA_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
@@ -28,7 +30,7 @@ public class ModCreativeModeTabs {
                     .build());
 
 
-    public static void registerModCreativeModeTabs(){
+    public static void registerModCreativeModeTabs() {
         Corpora.LOGGER.info("Registering Creative Mode Tabs for " + Corpora.MOD_ID);
     }
 }

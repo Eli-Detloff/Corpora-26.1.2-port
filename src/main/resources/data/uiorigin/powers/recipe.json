@@ -3,7 +3,6 @@
   "description": "Your creator had a budget from the government. Unfortunately you do not have this luxury and must build up a system of your own. (Craft a server and power it with redstone. Right click any server to set it as your active server. A server is required to swap bodies, but once setup you may swap with any shell within a set range. You will know your server is setup correctly if you have a distance tracker. Shells are registered to the player who places them.)",
   "hidden": false,
   "type": "origins:multiple",
-
   "server": {
     "type": "origins:recipe",
     "recipe": {
@@ -15,14 +14,19 @@
         "III"
       ],
       "key": {
-        "I": ["minecraft:iron_block"],
-        "C": ["minecraft:copper_block"],
-        "R": ["minecraft:redstone_block"]
+        "I": [
+          "minecraft:iron_block"
+        ],
+        "C": [
+          "minecraft:copper_block"
+        ],
+        "R": [
+          "minecraft:redstone_block"
+        ]
       },
       "result": "corpora:server_block"
     }
   },
-
   "shell": {
     "type": "origins:recipe",
     "recipe": {
@@ -34,14 +38,19 @@
         "C#C"
       ],
       "key": {
-        "#": ["minecraft:iron_block"],
-        "C": ["minecraft:copper_ingot"],
-        ".": ["minecraft:redstone_block"]
+        "#": [
+          "minecraft:iron_block"
+        ],
+        "C": [
+          "minecraft:copper_ingot"
+        ],
+        ".": [
+          "minecraft:redstone_block"
+        ]
       },
       "result": "corpora:shell_item"
     }
   },
-
   "shell_broken": {
     "type": "origins:recipe",
     "recipe": {
@@ -53,8 +62,12 @@
         "###"
       ],
       "key": {
-        "#": ["minecraft:iron_ingot"],
-        ".": ["corpora:broken_shell"]
+        "#": [
+          "minecraft:iron_ingot"
+        ],
+        ".": [
+          "corpora:broken_shell"
+        ]
       },
       "result": "corpora:shell_item"
     }

@@ -16,7 +16,8 @@ public class EntityRegistryState extends SavedData {
 
     private Map<UUID, ShellDataComponent> shellMap = new HashMap<>();
 
-    public EntityRegistryState() {}
+    public EntityRegistryState() {
+    }
 
     public EntityRegistryState(Map<UUID, ShellDataComponent> map) {
         this.shellMap = new HashMap<>(map);
@@ -75,12 +76,9 @@ public class EntityRegistryState extends SavedData {
         return removed;
     }
 
-
     public Collection<ShellDataComponent> getAll() {
         return Collections.unmodifiableCollection(shellMap.values());
     }
-
-
 
     public Map<UUID, ShellDataComponent> saveStorage() {
         return new HashMap<>(shellMap);
@@ -94,10 +92,10 @@ public class EntityRegistryState extends SavedData {
                     );
 
     private static final SavedDataType<EntityRegistryState> TYPE = new SavedDataType<>(
-            Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "saved_block_data"), // The unique name for this saved data.
-            EntityRegistryState::new, // If there's no 'SavedBlockData', yet create one and refresh fields.
-            CODEC, // The codec used for serialization/deserialization.
-            null // A data fixer, which is not needed here.
+            Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "saved_block_data"),
+            EntityRegistryState::new,
+            CODEC,
+            null
     );
 
 }

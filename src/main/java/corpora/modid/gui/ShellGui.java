@@ -7,8 +7,16 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.TextColor;
 
 import java.util.List;
+
+
+
+/*
+* The gui used to select which shell.
+* just good enough to stay :)
+* */
 
 public class ShellGui extends Screen {
 
@@ -28,6 +36,8 @@ public class ShellGui extends Screen {
     protected void init() {
     }
 
+
+    //generates a list of buttons, one for each shell. Has info on name, dimension, and pos
 
     public void extractRenderState(GuiGraphicsExtractor graphics,
                                    int mouseX,
@@ -73,6 +83,16 @@ public class ShellGui extends Screen {
             String dimension = shell.dimension().identifier().toString()
                     .replace("minecraft:", "");
 
+            //color based on dimension
+            int textColor = 0xFFFFFFFF;
+            if(dimension.equals("overworld")){
+                textColor = 0xFF227219;
+            }else if(dimension.equals("the_nether")){
+                textColor = 0xFF8D0A0A;
+            }else if(dimension.equals("the_end")){
+                textColor = 0xFF710A8D;
+            }
+
             String pos =
                     shell.pos().getX() + "," +
                             shell.pos().getY() + "," +
@@ -80,10 +100,10 @@ public class ShellGui extends Screen {
 
             graphics.text(
                     font,
-                    shell.name() + " (" + dimension + ") Pos: " + pos,
+                    shell.name() + " Pos: " + pos,
                     x + 8,
                     y + 6,
-                    0xFFFFFFFF,
+                    textColor,
                     false
             );
         }

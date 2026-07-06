@@ -6,7 +6,7 @@ import net.minecraft.core.HolderLookup;
 
 import java.util.concurrent.CompletableFuture;
 
-public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider{
+public class ModBlockTagsProvider extends FabricTagsProvider.BlockTagsProvider {
     public ModBlockTagsProvider(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registryLookupFuture) {
         super(output, registryLookupFuture);
     }

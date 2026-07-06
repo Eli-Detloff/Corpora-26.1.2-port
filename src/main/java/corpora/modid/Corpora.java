@@ -29,53 +29,53 @@ import org.slf4j.LoggerFactory;
 import java.util.UUID;
 
 public class Corpora implements ModInitializer {
-	public static final String MOD_ID = "corpora";
-	public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
+    public static final String MOD_ID = "corpora";
+    public static final Logger LOGGER = LoggerFactory.getLogger(MOD_ID);
 
-	@Override
-	public void onInitialize() {
-		ConfigManager.load();
+    @Override
+    public void onInitialize() {
+        ConfigManager.load();
 
-		ModItems.registerModItems();
-		ModCreativeModeTabs.registerModCreativeModeTabs();
-		ModBlocks.registerModBlocks();
-		ModEntities.registerModEntityTypes();
-		ModEntities.registerAttributes();
-		ModCardinalComponents.register();
-		ModSounds.registerSounds();
-		ModNetworking.register();
-		ShellRemoval.register();
-		DistanceManager.initialize();
-		ShellDropEvent.init();
+        ModItems.registerModItems();
+        ModCreativeModeTabs.registerModCreativeModeTabs();
+        ModBlocks.registerModBlocks();
+        ModEntities.registerModEntityTypes();
+        ModEntities.registerAttributes();
+        ModCardinalComponents.register();
+        ModSounds.registerSounds();
+        ModNetworking.register();
+        ShellRemoval.register();
+        DistanceManager.initialize();
+        ShellDropEvent.init();
 
-		PayloadTypeRegistry.clientboundPlay().register(ShellScreenS2CPacket.ID, ShellScreenS2CPacket.CODEC);
-		PayloadTypeRegistry.serverboundPlay().register(SelectShellC2SPayload.ID, SelectShellC2SPayload.CODEC);
+        PayloadTypeRegistry.clientboundPlay().register(ShellScreenS2CPacket.ID, ShellScreenS2CPacket.CODEC);
+        PayloadTypeRegistry.serverboundPlay().register(SelectShellC2SPayload.ID, SelectShellC2SPayload.CODEC);
 
-		ShellScreenCommand.register();
-		CleanUpEntities.register();
-
-
-		//packets
-		ServerPlayNetworking.registerGlobalReceiver(
-				SelectShellC2SPayload.ID,
-				(payload, context) -> {
-
-					ServerPlayer player = context.player();
-
-					context.server().execute(() -> {
-
-						UUID uuid = payload.shellId();
-
-						ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
-						teleportHandler.ShellTeleport(player, context.server(), uuid);
-					});
-				}
-		);
+        ShellScreenCommand.register();
+        CleanUpEntities.register();
 
 
-	}
+        //packets
+        ServerPlayNetworking.registerGlobalReceiver(
+                SelectShellC2SPayload.ID,
+                (payload, context) -> {
 
-	public static Identifier id(String path) {
-		return Identifier.fromNamespaceAndPath(MOD_ID, path);
-	}
+                    ServerPlayer player = context.player();
+
+                    context.server().execute(() -> {
+
+                        UUID uuid = payload.shellId();
+
+                        ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
+                        teleportHandler.ShellTeleport(player, context.server(), uuid);
+                    });
+                }
+        );
+
+
+    }
+
+    public static Identifier id(String path) {
+        return Identifier.fromNamespaceAndPath(MOD_ID, path);
+    }
 }

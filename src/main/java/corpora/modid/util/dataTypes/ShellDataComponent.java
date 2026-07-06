@@ -60,31 +60,22 @@ public record ShellDataComponent(
     public static final StreamCodec<RegistryFriendlyByteBuf, List<ShellDataComponent>> LIST_CODEC =
             ByteBufCodecs.collection(ArrayList::new, STREAM_CODEC);
 
-    // ---------------------------
-    // SAVE/LOAD CODEC (SAFE)
-    // ---------------------------
     public static final Codec<ShellDataComponent> CODEC =
             RecordCodecBuilder.create(instance -> instance.group(
                     UUIDUtil.STRING_CODEC.fieldOf("uuid").forGetter(ShellDataComponent::uuid),
                     UUIDUtil.STRING_CODEC.fieldOf("owner").forGetter(ShellDataComponent::owner),
                     BlockPos.CODEC.fieldOf("pos").forGetter(ShellDataComponent::pos),
-
                     Codec.FLOAT.fieldOf("yaw").forGetter(ShellDataComponent::yaw),
                     Codec.FLOAT.fieldOf("pitch").forGetter(ShellDataComponent::pitch),
                     Codec.FLOAT.fieldOf("headYaw").forGetter(ShellDataComponent::headYaw),
                     Codec.FLOAT.fieldOf("bodyYaw").forGetter(ShellDataComponent::bodyYaw),
-
                     ResourceKey.codec(Registries.DIMENSION)
                             .fieldOf("dimension")
                             .forGetter(ShellDataComponent::dimension),
-
                     Codec.STRING.optionalFieldOf("name", "").forGetter(ShellDataComponent::name),
                     Codec.FLOAT.fieldOf("health").forGetter(ShellDataComponent::health)
             ).apply(instance, ShellDataComponent::new));
 
-    // ---------------------------
-    // MAP CODEC (SAFE FOR SAVEDDATA)
-    // ---------------------------
     public static final Codec<Map<UUID, ShellDataComponent>> MAP_CODEC =
             Codec.unboundedMap(
                     UUIDUtil.STRING_CODEC,

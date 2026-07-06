@@ -33,7 +33,6 @@ public class ShellTeleportHandler {
         }
 
 
-        //need to add actual teleport logic
 
         if (ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get() != null) {
             ShellEntity entity =

@@ -48,11 +48,9 @@ public class DistanceManager {
                         .stream()
                         .anyMatch(origin -> origin.getIdentifier().equals(myOriginId));
 
-                if (!result){
+                if (!result) {
                     continue;
                 }
-
-
 
 
                 double distance = Math.sqrt(
@@ -64,15 +62,4 @@ public class DistanceManager {
         });
     }
 
-    private static void updatePlayer(ServerPlayer player, BlockPos target) {
-
-        double distance = Math.sqrt(
-                target.distToCenterSqr(player.position())
-        );
-
-        player.sendSystemMessage(
-                Component.literal("Distance: " + (int) distance),
-                true
-        );
-    }
 }
