@@ -19,7 +19,8 @@ public class ShellTeleportHandler {
     public void ShellTeleport(
             ServerPlayer player,
             MinecraftServer server,
-            UUID target
+            UUID target,
+            int xpCost
     ) {
         player.sendSystemMessage(Component.literal("Teleporting..."));
 
@@ -84,7 +85,7 @@ public class ShellTeleportHandler {
 
         ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.name());
 
-        player.giveExperienceLevels(-ConfigManager.getConfig().tpExperienceLevelCost);
+        player.giveExperiencePoints(-xpCost);
 
 
         ShellRemoval.add(targetWorld, targetShell.uuid(), 200, player);

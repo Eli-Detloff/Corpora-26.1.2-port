@@ -67,7 +67,7 @@ public class Corpora implements ModInitializer {
                         UUID uuid = payload.shellId();
 
                         ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
-                        teleportHandler.ShellTeleport(player, context.server(), uuid);
+                        teleportHandler.ShellTeleport(player, context.server(), uuid, payload.cost());
                     });
                 }
         );

@@ -143,18 +143,7 @@ public class ShellScreenCommand {
 
         allShells.removeIf(shell -> !shell.pos().closerThan(serverPos, ConfigManager.getConfig().serverBlockMaxRange));
 
-        //make sure you have enough xp
-        if (player.experienceLevel < ConfigManager.getConfig().tpExperienceLevelCost) {
-            player.sendSystemMessage(Component.literal(
-                    "Minimum cost of " + ConfigManager.getConfig().tpExperienceLevelCost + " levels to swap"
-            ));
-            Corpora.LOGGER.info(
-                    "Player does not have enough xp to teleport. Has: {}, Needs: {}",
-                    player.experienceLevel,
-                    ConfigManager.getConfig().tpExperienceLevelCost
-            );
-            return 0;
-        }
+
 
         ShellScreenS2CPacket packet =
                 new ShellScreenS2CPacket(allShells);

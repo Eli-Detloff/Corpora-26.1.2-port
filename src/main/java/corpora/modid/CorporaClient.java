@@ -32,7 +32,7 @@ public class CorporaClient implements ClientModInitializer {
                         context.player().sendSystemMessage(Component.nullToEmpty("List empty"));
                         return;
                     }
-                    context.client().setScreen(new ShellGui(shells));
+                    context.client().setScreen(new ShellGui(shells, context.player()));
 
                 });
     }

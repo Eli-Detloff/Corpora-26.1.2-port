@@ -1,12 +1,17 @@
 package corpora.modid.gui;
 
 import corpora.modid.networking.custom.SelectShellC2SPayload;
+import corpora.modid.util.XpCostCalculator;
 import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.Screen;
+import net.minecraft.client.gui.screens.social.PlayerEntry;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Vec3i;
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
@@ -20,15 +25,17 @@ import java.util.List;
 public class ShellGui extends Screen {
 
     private final List<ShellDataComponent> shells;
+    private final Player player;
 
     private int scrollOffset = 0;
 
     private static final int ENTRY_HEIGHT = 24;
     private static final int VISIBLE_ENTRIES = 8;
 
-    public ShellGui(List<ShellDataComponent> shells) {
+    public ShellGui(List<ShellDataComponent> shells, Player player) {
         super(Component.literal("Shells"));
         this.shells = shells;
+        this.player = player;
     }
 
     @Override
@@ -82,6 +89,10 @@ public class ShellGui extends Screen {
             String dimension = shell.dimension().identifier().toString()
                     .replace("minecraft:", "");
 
+            int distance = (int) Math.sqrt(shell.pos().distSqr(new Vec3i((int) player.position().x, (int)player.position().y, (int)player.position().z)));
+            int cost = XpCostCalculator.FindCost(distance);
+
+
             //color based on dimension
             int textColor = 0xFFFFFFFF;
             if (dimension.equals("overworld")) {
@@ -92,6 +103,11 @@ public class ShellGui extends Screen {
                 textColor = 0xFF710A8D;
             }
 
+            if (cost > player.totalExperience){
+                textColor =0xFF0000;
+            }
+
+
             String pos =
                     shell.pos().getX() + "," +
                             shell.pos().getY() + "," +
@@ -99,7 +115,7 @@ public class ShellGui extends Screen {
 
             graphics.text(
                     font,
-                    shell.name() + " Pos: " + pos,
+                    shell.name() + " Pos: " + pos + " Cost: " + cost,
                     x + 8,
                     y + 6,
                     textColor,
@@ -150,6 +166,7 @@ public class ShellGui extends Screen {
                             mouseY >= y && mouseY <= y + 20;
 
             if (hovered) {
+
                 confirmSelection(shells.get(shellIndex));
                 return true;
             }
@@ -159,9 +176,11 @@ public class ShellGui extends Screen {
     }
 
     private void confirmSelection(ShellDataComponent selected) {
+        int distance = (int) Math.sqrt(selected.pos().distSqr(new Vec3i((int) player.position().x, (int)player.position().y, (int)player.position().z)));
+        int cost = XpCostCalculator.FindCost(distance);
 
         ClientPlayNetworking.send(
-                new SelectShellC2SPayload(selected.uuid())
+                new SelectShellC2SPayload(selected.uuid(),cost)
         );
 
         onClose();
