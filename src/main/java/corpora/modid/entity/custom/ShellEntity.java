@@ -36,6 +36,8 @@ public class ShellEntity extends Animal {
 
     public ShellEntity(EntityType<? extends Animal> entityType, Level world) {
         super(entityType, world);
+
+        this.skipDropExperience();
     }
 
     public static AttributeSupplier.Builder createAttributes() {

@@ -95,16 +95,9 @@ public class ShellGui extends Screen {
 
             //color based on dimension
             int textColor = 0xFFFFFFFF;
-            if (dimension.equals("overworld")) {
-                textColor = 0xFF227219;
-            } else if (dimension.equals("the_nether")) {
-                textColor = 0xFF8D0A0A;
-            } else if (dimension.equals("the_end")) {
-                textColor = 0xFF710A8D;
-            }
 
             if (cost > player.totalExperience){
-                textColor =0xFF0000;
+                textColor =0xFF8D0A0A;
             }
 
 
@@ -115,7 +108,7 @@ public class ShellGui extends Screen {
 
             graphics.text(
                     font,
-                    shell.name() + " Pos: " + pos + " Cost: " + cost,
+                    shell.name() + " Pos: " + pos + " Cost: " + cost + "/" + player.totalExperience,
                     x + 8,
                     y + 6,
                     textColor,
@@ -133,7 +126,7 @@ public class ShellGui extends Screen {
 
         int maxScroll = Math.max(0, shells.size() - VISIBLE_ENTRIES);
 
-        scrollOffset = Math.max(0, Math.min(scrollOffset, maxScroll));
+        scrollOffset = Math.clamp(scrollOffset, 0, maxScroll);
 
         return true;
     }

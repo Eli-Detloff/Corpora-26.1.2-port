@@ -7,7 +7,7 @@
       "type": "origins:if_else",
       "condition": {
         "type": "origins:nbt",
-        "nbt": "{cardinal_components:{\"corpora:current_shell_component\":{}}}"
+        "nbt": "{cardinal_components:{\"corpora:current_shell_component\":{HasShell:1b}}}"
       },
       "if_action": {
         "type": "origins:change_resource",

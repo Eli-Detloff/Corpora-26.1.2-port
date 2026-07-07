@@ -22,6 +22,15 @@ public class ShellTeleportHandler {
             UUID target,
             int xpCost
     ) {
+
+        if (xpCost > player.totalExperience){
+            player.sendSystemMessage(Component.literal("Not enough xp"));
+            return;
+        }
+
+
+
+
         player.sendSystemMessage(Component.literal("Teleporting..."));
 
 

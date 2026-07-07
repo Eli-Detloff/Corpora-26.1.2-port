@@ -45,9 +45,6 @@ public class ShellScreenCommand {
 
 
         //check player origin
-        for (Origin origin : component.getOrigins().values()) {
-            Corpora.LOGGER.info("Origin found: {}", origin.getIdentifier());
-        }
 
         Identifier myOriginId = Identifier.fromNamespaceAndPath("uiorigin", "ui_origin");
 
