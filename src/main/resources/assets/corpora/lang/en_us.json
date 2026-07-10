@@ -4,7 +4,7 @@
   "creative.corpora.corpora_item_tab": "Corpora Items",
   "block.corpora.server_block": "Server Rack",
   "entity.corpora.shell": "Shell",
-  "sounds.corpora.server_block_run": "",
-  "sounds.corpora.shell_power_down": "",
-  "sounds.corpora.shell_power_up": ""
+  "sounds.corpora.server_block_run": "Server Humming",
+  "sounds.corpora.shell_power_down": "Networking",
+  "sounds.corpora.shell_power_up": "Transfer"
 }

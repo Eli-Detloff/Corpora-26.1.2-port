@@ -7,8 +7,11 @@ import io.github.apace100.origins.component.OriginComponent;
 import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.ServerScoreboard;
 import net.minecraft.server.level.ServerPlayer;
 
 public class DistanceManager {
@@ -36,9 +39,7 @@ public class DistanceManager {
                 //return if origin is not ui
                 OriginComponent component = ModComponents.ORIGIN.get(player);
 
-                for (Origin origin : component.getOrigins().values()) {
-                    Corpora.LOGGER.info("Origin found: {}", origin.getIdentifier());
-                }
+
 
                 Identifier myOriginId = Identifier.fromNamespaceAndPath("uiorigin", "ui_origin");
 
@@ -52,11 +53,29 @@ public class DistanceManager {
                 }
 
 
+
+                if (!ModCardinalComponents.UI_TOGGLE_COMPONENT.get(player).get()){
+                    continue;
+                }
+
+
+
                 double distance = Math.sqrt(
                         target.distToCenterSqr(player.position())
                 );
 
+                if (!ModCardinalComponents.SERVERCOMP.get(player).getDimension().equals(player.level().dimension())){
+                    Component message = Component.literal("WRONG DIMENSION").withStyle(ChatFormatting.DARK_RED);
+
+                    player.sendSystemMessage(message, true);
+                    continue;
+                }
+
+
                 DISPLAY.update(player, distance);
+
+
+
             }
         });
     }

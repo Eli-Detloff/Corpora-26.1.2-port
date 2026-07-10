@@ -40,7 +40,7 @@ public class CleanUpEntities {
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(
                 Commands.literal("cleanupentities")
-                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_OWNER))
+                        .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_MODERATOR))
                         .executes(ctx -> execute(ctx.getSource()))
         ));
     }

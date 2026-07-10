@@ -42,10 +42,6 @@ public class ShellItem extends Item {
             assert context.getPlayer() != null;
             OriginComponent component = ModComponents.ORIGIN.get(context.getPlayer());
 
-            for (Origin origin : component.getOrigins().values()) {
-                Corpora.LOGGER.info("Origin found: {}", origin.getIdentifier());
-            }
-
             Identifier myOriginId = Identifier.fromNamespaceAndPath("uiorigin", "ui_origin");
 
             boolean result = component.getOrigins()

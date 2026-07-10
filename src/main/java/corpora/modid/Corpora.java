@@ -3,6 +3,7 @@ package corpora.modid;
 import corpora.modid.block.ModBlocks;
 import corpora.modid.command.CleanUpEntities;
 import corpora.modid.command.ShellScreenCommand;
+import corpora.modid.command.ToggleHud;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.creativemodetab.ModCreativeModeTabs;
 import corpora.modid.entity.ModEntities;
@@ -53,6 +54,7 @@ public class Corpora implements ModInitializer {
 
         ShellScreenCommand.register();
         CleanUpEntities.register();
+        ToggleHud.register();
 
 
         //packets

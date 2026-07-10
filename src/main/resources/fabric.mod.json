@@ -18,7 +18,8 @@
     "cardinal-components": [
       "corpora:server_comp",
       "corpora:shell_owner_component",
-      "corpora:current_shell_component"
+      "corpora:current_shell_component",
+      "corpora:ui_toggle_component"
     ]
   },
   "entrypoints": {

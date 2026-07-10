@@ -5,9 +5,11 @@ import corpora.modid.Corpora;
 import corpora.modid.components.cardinal.components.MyCurrentShellComponent;
 import corpora.modid.components.cardinal.components.MyServerComponent;
 import corpora.modid.components.cardinal.components.MyShellOwnerComponent;
+import corpora.modid.components.cardinal.components.MyUiToggleComponent;
 import corpora.modid.components.cardinal.interfaces.CurrentShellComponent;
 import corpora.modid.components.cardinal.interfaces.ServerComponent;
 import corpora.modid.components.cardinal.interfaces.ShellOwnerComponent;
+import corpora.modid.components.cardinal.interfaces.UiToggleComponent;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.custom.ShellEntity;
 import net.minecraft.resources.Identifier;
@@ -28,6 +30,9 @@ public class ModCardinalComponents implements EntityComponentInitializer {
     public static final ComponentKey<ShellOwnerComponent> SHELL_OWNER_COMPONENT = ComponentRegistry
             .getOrCreate(Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "shell_owner_component"), ShellOwnerComponent.class);
 
+    public static final ComponentKey<UiToggleComponent> UI_TOGGLE_COMPONENT = ComponentRegistry
+            .getOrCreate(Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "ui_toggle_component"), UiToggleComponent.class);
+
 
     @Override
     public void registerEntityComponentFactories(EntityComponentFactoryRegistry registry) {
@@ -42,6 +47,7 @@ public class ModCardinalComponents implements EntityComponentInitializer {
         //player
         registry.registerForPlayers(CURRENT_SHELL_COMPONENT, player -> new MyCurrentShellComponent(), RespawnCopyStrategy.NEVER_COPY);
         registry.registerForPlayers(SERVERCOMP, player -> new MyServerComponent(), RespawnCopyStrategy.ALWAYS_COPY);
+        registry.registerForPlayers(UI_TOGGLE_COMPONENT, player -> new MyUiToggleComponent(), RespawnCopyStrategy.ALWAYS_COPY);
 
     }
 

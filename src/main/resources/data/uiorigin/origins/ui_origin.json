@@ -6,11 +6,12 @@
     "uiorigin:button",
     "uiorigin:check",
     "uiorigin:frail",
-    "uiorigin:strong"
+    "uiorigin:strong",
+    "uiorigin:toggleui"
   ],
-  "unchoosable": false,
+  "unchoosable": true,
   "icon": {
     "id": "corpora:server_block"
   },
-  "impact": 0
+  "impact": 2
 }   
