@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "corpora",
   "version": "${version}",
-  "name": "corpora",
+  "name": "Corpora",
   "description": "This is a port of the Corpora Origin Mod made by ColbyJack22",
   "authors": [
     "ColbyJack22"
@@ -11,7 +11,7 @@
     "homepage": "https://fabricmc.net/",
     "sources": "https://github.com/FabricMC/fabric-example-mod"
   },
-  "license": "CC0-1.0",
+  "license": "CC-BY-NC-SA 4.0",
   "icon": "assets/corpora/icon.png",
   "environment": "*",
   "custom": {

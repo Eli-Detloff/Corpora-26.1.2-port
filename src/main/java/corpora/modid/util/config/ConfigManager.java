@@ -17,7 +17,7 @@ public class ConfigManager {
     private static final Path CONFIG_PATH =
             FabricLoader.getInstance()
                     .getConfigDir()
-                    .resolve("corpora.json");
+                    .resolve("corpora_config.json");
 
     private static ModConfig config;
 
