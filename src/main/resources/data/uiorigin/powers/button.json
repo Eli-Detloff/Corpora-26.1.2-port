@@ -59,6 +59,7 @@
     "min": 0,
     "max": 50,
     "hud_render": {
+      "should_render":false,
       "condition": {
         "type": "origins:resource",
         "resource": "*:*_toggle",

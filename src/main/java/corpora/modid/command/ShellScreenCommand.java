@@ -12,6 +12,7 @@ import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -80,16 +81,16 @@ public class ShellScreenCommand {
 
         //check for server dimension
         if (storedDimension == null) {
-            player.sendSystemMessage(Component.literal("Server dimension is not set."));
+            Component message = Component.literal("Server dimension is not set.").withStyle(ChatFormatting.DARK_RED);
+            player.sendSystemMessage(message, true);
             Corpora.LOGGER.info("SERVERDIMCOMP is null");
             return 0;
         }
 
         //stop cross dimension tp
         if (!storedDimension.equals(player.level().dimension())) {
-            player.sendSystemMessage(Component.literal(
-                    "Your server block is located in another dimension."
-            ));
+            Component message = Component.literal("Server block is in another dimension").withStyle(ChatFormatting.DARK_RED);
+            player.sendSystemMessage(message, true);
             Corpora.LOGGER.info(
                     "Player attempted to access server block in different dimension. Stored: {}, Current: {}",
                     storedDimension,
@@ -103,9 +104,8 @@ public class ShellScreenCommand {
 
         //make sure block at location is still serverblock
         if (!(serverBlock.getBlock() instanceof ServerBlock)) {
-            player.sendSystemMessage(Component.literal(
-                    "Server block was destroyed or does not exist."
-            ));
+            Component message = Component.literal("Server block was destroyed or does not exist").withStyle(ChatFormatting.DARK_RED);
+            player.sendSystemMessage(message, true);
             Corpora.LOGGER.info(
                     "No server block found at {}",
                     serverPos
@@ -115,9 +115,8 @@ public class ShellScreenCommand {
 
         //make sure server is powered
         if (!serverBlock.getValue(ServerBlock.LIT)) {
-            player.sendSystemMessage(Component.literal(
-                    "Server block is not powered."
-            ));
+            Component message = Component.literal("Server block not powered").withStyle(ChatFormatting.DARK_RED);
+            player.sendSystemMessage(message, true);
             Corpora.LOGGER.info(
                     "Server block is not powered at {}",
                     serverPos
@@ -127,9 +126,8 @@ public class ShellScreenCommand {
 
         //make sure server is within range
         if (!serverPos.closerToCenterThan(player.position(), ConfigManager.getConfig().serverBlockMaxRange)) {
-            player.sendSystemMessage(Component.literal(
-                    "Active Server is out of range"
-            ));
+            Component message = Component.literal("Server out of range!").withStyle(ChatFormatting.DARK_RED);
+            player.sendSystemMessage(message, true);
             Corpora.LOGGER.info(
                     "Server block is out of range, distance: {}, max distance: {}",
                     serverPos.closerToCenterThan(player.position(), ConfigManager.getConfig().serverBlockMaxRange),

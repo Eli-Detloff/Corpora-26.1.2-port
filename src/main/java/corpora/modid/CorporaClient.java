@@ -8,6 +8,7 @@ import corpora.modid.networking.custom.ShellScreenS2CPacket;
 import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 import net.minecraft.network.chat.Component;
 
@@ -29,7 +30,8 @@ public class CorporaClient implements ClientModInitializer {
                     List<ShellDataComponent> shells = payload.shells();
 
                     if (shells.isEmpty()) {
-                        context.player().sendSystemMessage(Component.nullToEmpty("List empty"));
+                        Component message = Component.literal("Server dimension is not set.").withStyle(ChatFormatting.DARK_RED);
+                        context.player().sendSystemMessage(message);
                         return;
                     }
                     context.client().setScreen(new ShellGui(shells, context.player()));

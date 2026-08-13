@@ -8,7 +8,8 @@
     "uiorigin:frail",
     "uiorigin:strong",
     "uiorigin:heal",
-    "uiorigin:toggleui"
+    "uiorigin:toggleui",
+    "uiorigin:dismount"
   ],
   "unchoosable": true,
   "icon": {

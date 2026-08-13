@@ -66,7 +66,6 @@ public class DistanceManager {
 
                 if (!ModCardinalComponents.SERVERCOMP.get(player).getDimension().equals(player.level().dimension())){
                     Component message = Component.literal("WRONG DIMENSION").withStyle(ChatFormatting.DARK_RED);
-
                     player.sendSystemMessage(message, true);
                     continue;
                 }

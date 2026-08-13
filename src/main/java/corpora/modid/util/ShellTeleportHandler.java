@@ -75,10 +75,7 @@ public class ShellTeleportHandler {
                 targetShell.pos().getZ()
         );
 
-        //debug things
-        player.sendSystemMessage(Component.literal(
-                "shell " + targetShell.name() + " has " + targetShell.health() + " health"
-        ), false);
+
 
         targetWorld.playSound(
                 null,
@@ -95,6 +92,8 @@ public class ShellTeleportHandler {
         ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.name());
 
         player.giveExperiencePoints(-xpCost);
+
+
 
 
         ShellRemoval.add(targetWorld, targetShell.uuid(), 200, player);
