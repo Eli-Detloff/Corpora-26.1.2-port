@@ -1,0 +1,15 @@
+{
+    "hidden": true,
+    "type": "origins:action_over_time",
+    "entity_action": {
+        "type": "origins:execute_command",
+        "command": "execute as @s[nbt={XpTotal:0}] run corpora_dismount"
+    },
+    "interval": 30,
+    "condition":{
+        "type": "origins:resource",
+        "resource": "uiorigin:check_status",
+        "comparison": "==",
+        "compare_to": 1
+    }
+}

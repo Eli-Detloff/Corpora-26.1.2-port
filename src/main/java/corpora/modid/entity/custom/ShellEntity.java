@@ -3,9 +3,11 @@ package corpora.modid.entity.custom;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.item.ModItems;
 import corpora.modid.util.EntityRegistryState;
+import corpora.modid.util.ShellTeleportHandler;
 import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.InteractionHand;
@@ -197,29 +199,41 @@ public class ShellEntity extends Animal {
             return InteractionResult.PASS;
         }
 
-        ItemStack stack = player.getItemInHand(hand);
-
-        // Must be empty hand
-        if (!stack.isEmpty()) return InteractionResult.PASS;
-
         // Must be sneaking
-        if (!player.isShiftKeyDown()) return InteractionResult.PASS;
+        if (!player.isShiftKeyDown())
+        {
+
+            ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
+            teleportHandler.ShellTeleport((ServerPlayer) player, player.level().getServer(), uuid, 0);
+        }else
+        {
+            ItemStack stack = player.getItemInHand(hand);
+
+            // Must be empty hand
+            if (!stack.isEmpty()) return InteractionResult.PASS;
 
 
-        ItemStack egg = new ItemStack(ModItems.SHELL_ITEM);
 
-        egg.set(DataComponents.CUSTOM_NAME, this.getCustomName());
 
-        // Drop or give item
-        if (!player.getInventory().add(egg)) {
-            this.spawnAtLocation((ServerLevel) player.level(), egg);
+            ItemStack egg = new ItemStack(ModItems.SHELL_ITEM);
+
+            egg.set(DataComponents.CUSTOM_NAME, this.getCustomName());
+
+            // Drop or give item
+            if (!player.getInventory().add(egg)) {
+                this.spawnAtLocation((ServerLevel) player.level(), egg);
+            }
+            if (!this.level().isClientSide()) {
+                dropStoredInventory();
+            }
+
+
+            this.discard();
         }
-        if (!this.level().isClientSide()) {
-            dropStoredInventory();
-        }
 
 
-        this.discard();
+
+
 
         return super.mobInteract(player, hand);
     }
