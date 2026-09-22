@@ -22,6 +22,11 @@ import java.util.List;
  * just good enough to stay :)
  * */
 
+
+/**
+ * @deprecated This class is obsolete. Use {@link ShellGuiNew} instead.
+ */
+@Deprecated(since = "0.9", forRemoval = true)
 public class ShellGui extends Screen {
 
     private final List<ShellDataComponent> shells;
