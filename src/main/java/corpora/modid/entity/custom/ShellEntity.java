@@ -10,6 +10,8 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.damagesource.DamageSource;
@@ -55,6 +57,14 @@ public class ShellEntity extends Animal {
 
     public boolean isPushable() {
         return false;
+    }
+
+    @Override
+    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+        if (!this.isSilent()) {
+            this.playSound(SoundEvents.IRON_GOLEM_DAMAGE, 1.0F, 1.0F);
+        }
+        return super.hurtServer(level, source, damage);
     }
 
     @Override
@@ -202,7 +212,6 @@ public class ShellEntity extends Animal {
         // Must be sneaking
         if (!player.isShiftKeyDown())
         {
-
             ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
             teleportHandler.ShellTeleport((ServerPlayer) player, player.level().getServer(), uuid, 0);
         }else

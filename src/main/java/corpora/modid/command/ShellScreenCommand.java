@@ -141,7 +141,7 @@ public class ShellScreenCommand {
 
 
         ShellScreenS2CPacket packet =
-                new ShellScreenS2CPacket(allShells);
+                new ShellScreenS2CPacket(allShells, serverPos);
 
         ServerPlayNetworking.send(player, packet);
 

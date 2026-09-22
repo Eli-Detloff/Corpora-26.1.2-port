@@ -3,6 +3,7 @@ package corpora.modid.networking.custom;
 
 import corpora.modid.Corpora;
 import corpora.modid.util.dataTypes.ShellDataComponent;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
@@ -12,8 +13,8 @@ import org.jetbrains.annotations.NotNull;
 import java.util.List;
 
 public record ShellScreenS2CPacket(
-        List<ShellDataComponent> shells
-) implements CustomPacketPayload {
+        List<ShellDataComponent> shells,
+        BlockPos serverPos) implements CustomPacketPayload {
 
     public static final Type<ShellScreenS2CPacket> ID =
             new Type<>(Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "shells"));
@@ -23,6 +24,9 @@ public record ShellScreenS2CPacket(
 
                     ShellDataComponent.LIST_CODEC,
                     ShellScreenS2CPacket::shells,
+
+                    BlockPos.STREAM_CODEC,
+                    ShellScreenS2CPacket::serverPos,
 
                     ShellScreenS2CPacket::new
             );

@@ -51,6 +51,7 @@ public class ShellGui extends Screen {
                                    float delta) {
 
         int centerX = width / 2;
+        int centerY = height /2;
         int startY = 40;
         int boxWidth = 220;
 
