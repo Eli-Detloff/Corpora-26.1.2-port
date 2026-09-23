@@ -22,7 +22,7 @@ public class ShellWidget extends AbstractWidget {
     private ShellGuiNew gui = null;
     private int distance = 0;
     private int cost = 0;
-    private boolean range = true;
+    private boolean valid = true;
 
 
 
@@ -33,9 +33,12 @@ public class ShellWidget extends AbstractWidget {
         this.gui = gui;
         this.distance = (int) Math.sqrt(shell.pos().distSqr(new Vec3i((int) player.position().x, (int)player.position().y, (int)player.position().z)));
         if (distance > ConfigManager.getConfig().serverBlockMaxRange){
-            this.range = false;
+            this.valid = false;
         }
         this.cost = XpCostCalculator.FindCost(distance);
+        if (cost > player.totalExperience){
+            valid = false;
+        }
     }
 
 
@@ -50,24 +53,33 @@ public class ShellWidget extends AbstractWidget {
         int hightIncrease = 0;
         int widthIncrease = 0;
         int boxWidth = 100;
-        int color = 0xFF666666;
+        int boxColor = 0xFF666666;
+        int boxBorderColor = 0xFF000000;
+        int textColor = 0;
 
 
         if (isHovered()) {
 
-
-
             hightIncrease = 1;
             widthIncrease = 1;
 
-            graphics.fill(getX() + 10, getY(), getX() + 10 + boxWidth, getY() + 60, color);
+
+
+            graphics.fill(getX() + 8, getY(), getX() + 8 + boxWidth, getY() + 60, boxColor);
+
+            //outline
+            graphics.fill(getX() + 8, getY(), getX() + 8 + boxWidth, getY() + 2, boxBorderColor);
+            graphics.fill(getX() + 8, getY() + 57, getX() + 8 + boxWidth, getY() + 60, boxBorderColor);
+
+            graphics.fill(getX() + 8, getY(), getX() + 11, getY() + 60, boxBorderColor);
+            graphics.fill(getX() + 5 + boxWidth, getY(), getX() + 8 + boxWidth, getY() + 60, boxBorderColor);
+
+
+
+
 
             String dimension = shell.dimension().identifier().toString()
                     .replace("minecraft:", "");
-
-            //color based on cost
-            int textColor = 0xFFFFFFFF;
-
 
 
 
@@ -75,56 +87,48 @@ public class ShellWidget extends AbstractWidget {
                     shell.pos().getX() + "," +
                             shell.pos().getY() + "," +
                             shell.pos().getZ();
-            textColor =0xFFA500;
             graphics.text(
                     Minecraft.getInstance().font,
                     shell.name(),
                     getX() + 16,
                     getY() + 6,
-                    textColor,
-                    false
+                    0xFFAA00FF,
+                    true
             );
-            textColor =0x069494;
+
             graphics.text(
                     Minecraft.getInstance().font,
                     "Pos: " + pos,
                     getX() + 16,
                     getY() + 26,
-                    textColor,
-                    false
+                    0xFF55FFFF,
+                    true
             );
-
-            if (cost > player.totalExperience){
-                textColor =0xFF8D0A0A;
-            }else {
-                textColor =0x008000;
-            }
 
             graphics.text(
                     Minecraft.getInstance().font,
                     "Cost: " + cost + "/" + player.totalExperience,
                     getX() + 16,
                     getY() + 46,
-                    textColor,
-                    false
+                    0xFF008000,
+                    true
             );
-
         }
 
-        if (range){
+
+
+        if (valid){
             graphics.blit(RenderPipelines.GUI_TEXTURED, ShellMarker, getX(), getY(), 0, 0, getWidth(), getHeight(), 8 + widthIncrease, 8 + hightIncrease);
         }else {
             graphics.blit(RenderPipelines.GUI_TEXTURED, markerRange, getX(), getY(), 0, 0, getWidth(), getHeight(), 8 + widthIncrease, 8 + hightIncrease);
         }
-
-
-
-
     }
 
     @Override
     public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        gui.confirmSelection(shell, cost);
+        if (valid){
+            gui.confirmSelection(shell, cost);
+        }
         return super.mouseClicked(event, doubleClick);
     }
 

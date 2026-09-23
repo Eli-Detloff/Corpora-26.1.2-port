@@ -10,9 +10,8 @@ public class XpCostCalculator {
         int cost = 0;
         int mode = ConfigManager.getConfig().costMode;
 
-
+        //return free if range is within free range
         if (distance <= ConfigManager.getConfig().costFreeRange){
-            Corpora.LOGGER.info("returning 0 because within free range: {}", distance );
             return cost;
         }
 
@@ -34,7 +33,8 @@ public class XpCostCalculator {
         } else if (mode==2) {
             cost = (int)(distance * ConfigManager.getConfig().tpXpCostPercentage);
         }else {
-            Corpora.LOGGER.error("config costMode is not a valid value: {}", mode);
+            Corpora.LOGGER.error("config costMode is not a valid value: {}, defaulting to flat(0)", mode);
+            cost = ConfigManager.getConfig().tpXpCostFlat;
         }
 
         return cost;
