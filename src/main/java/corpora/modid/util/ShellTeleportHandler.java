@@ -4,11 +4,9 @@ import corpora.modid.Corpora;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.custom.ShellEntity;
-import corpora.modid.util.config.ConfigManager;
-import corpora.modid.util.dataTypes.ShellDataComponent;
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.MinecraftServer;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 
@@ -19,23 +17,18 @@ public class ShellTeleportHandler {
     public void ShellTeleport(
             ServerPlayer player,
             MinecraftServer server,
-            UUID target,
-            int xpCost
+            UUID target
     ) {
 
-        if (xpCost > player.totalExperience){
-            player.sendSystemMessage(Component.literal("Not enough xp"));
-            return;
-        }
 
 
 
 
-        player.sendSystemMessage(Component.literal("Teleporting..."));
+        player.sendSystemMessage(Component.literal("Transfering..."));
 
 
         //find selected shell and load data
-        ShellDataComponent targetShell = findShell(target, server);
+        ShellEntity targetShell = (ShellEntity) player.level().getEntity(target);
         if (targetShell == null) {
             player.sendSystemMessage(Component.literal("can not find shell of uuid " + target));
             Corpora.LOGGER.info("can not find shell of uuid " + target);
@@ -63,23 +56,18 @@ public class ShellTeleportHandler {
         }
 
 
-        //might be useless since cross dimension is not a feature
-        ServerLevel targetWorld = server.getLevel(targetShell.dimension());
-
-        assert targetWorld != null;
-        //end useless I guess
 
         player.teleportTo(
-                targetShell.pos().getX(),
-                targetShell.pos().getY(),
-                targetShell.pos().getZ()
+                targetShell.position().x,
+                targetShell.position().y,
+                targetShell.position().z
         );
 
 
 
-        targetWorld.playSound(
+        player.level().playSound(
                 null,
-                targetShell.pos(),
+                BlockPos.containing(targetShell.position()),
                 ModSounds.SHELL_POWER_UP,
                 SoundSource.BLOCKS,
                 0.5f,
@@ -87,28 +75,9 @@ public class ShellTeleportHandler {
         );
 
 
-        player.setHealth(targetShell.health());
+        player.setHealth(targetShell.getHealth());
 
-        ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.name());
-
-        player.giveExperiencePoints(-xpCost);
-
-
-
-
-        ShellRemoval.add(targetWorld, targetShell.uuid(), 200, player);
-
-    }
-
-
-    private ShellDataComponent findShell(UUID selectedUuid, MinecraftServer server) {
-        for (var world : server.getAllLevels()) {
-
-            EntityRegistryState state = EntityRegistryState.get(world);
-            if (state.get(selectedUuid) != null) {
-                return state.get(selectedUuid);
-            }
-        }
-        return null;
+        targetShell.discard();
+        ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.getName().getString());
     }
 }

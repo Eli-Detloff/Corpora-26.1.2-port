@@ -3,17 +3,12 @@
   "description": "Use server infastructure and a web of shells to colonize your chosen location",
   "powers": [
     "uiorigin:recipe",
-    "uiorigin:button",
     "uiorigin:check",
-    "uiorigin:frail",
-    "uiorigin:strong",
-    "uiorigin:heal",
-    "uiorigin:toggleui",
     "uiorigin:dismount"
   ],
   "unchoosable": true,
   "icon": {
-    "id": "corpora:server_block"
+    "id": "corpora:shell_item"
   },
   "impact": 2
-}   
+}     

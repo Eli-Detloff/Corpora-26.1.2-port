@@ -2,15 +2,11 @@ package corpora.modid.entity.custom;
 
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.item.ModItems;
-import corpora.modid.util.EntityRegistryState;
 import corpora.modid.util.ShellTeleportHandler;
-import corpora.modid.util.dataTypes.ShellDataComponent;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -79,49 +75,6 @@ public class ShellEntity extends Animal {
 
     public void tick() {
         super.tick();
-
-        if (this.level().isClientSide()) return;
-        if (!this.isAlive()) return;
-
-        float health = this.getHealth();
-
-        // Prevent transient invalid writes
-        if (health <= 0.0F) return;
-
-        EntityRegistryState state =
-                EntityRegistryState.get((ServerLevel) this.level());
-
-        ShellDataComponent data = new ShellDataComponent(
-                this.getUUID(),
-                ModCardinalComponents.SHELL_OWNER_COMPONENT.get(this).get(),
-                this.blockPosition(),
-                this.getYRot(),
-                this.getXRot(),
-                this.yHeadRot,
-                this.yBodyRot,
-                this.level().dimension(),
-                this.getName().getString(),
-                health
-        );
-
-
-        state.put(data);
-    }
-
-
-    @Override
-    public void remove(RemovalReason reason) {
-        if (!this.level().isClientSide()) {
-            if (this.level() instanceof ServerLevel serverWorld) {
-                System.out.println("REMOVING: " + this.getUUID());
-                EntityRegistryState state =
-                        EntityRegistryState.get(serverWorld);
-
-                state.remove(this.getUUID());
-            }
-        }
-
-        super.remove(reason);
     }
 
     public void storePlayerInventory(Player player) {
@@ -213,7 +166,7 @@ public class ShellEntity extends Animal {
         if (!player.isShiftKeyDown())
         {
             ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
-            teleportHandler.ShellTeleport((ServerPlayer) player, player.level().getServer(), uuid, 0);
+            teleportHandler.ShellTeleport((ServerPlayer) player, player.level().getServer(), uuid);
         }else
         {
             ItemStack stack = player.getItemInHand(hand);

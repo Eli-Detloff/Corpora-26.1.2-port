@@ -1,7 +1,6 @@
 package corpora.modid.creativemodetab;
 
 import corpora.modid.Corpora;
-import corpora.modid.block.ModBlocks;
 import corpora.modid.item.ModItems;
 import net.fabricmc.fabric.api.creativetab.v1.FabricCreativeModeTab;
 import net.minecraft.core.Registry;
@@ -22,7 +21,6 @@ public class ModCreativeModeTabs {
                     .title(Component.translatable("creative.corpora.corpora_item_tab"))
                     .displayItems((parameters, output) -> {
                         output.accept(ModItems.BROKEN_SHELL);
-                        output.accept(ModBlocks.SERVER_BLOCK);
                         output.accept(ModItems.SHELL_ITEM);
                     })
 

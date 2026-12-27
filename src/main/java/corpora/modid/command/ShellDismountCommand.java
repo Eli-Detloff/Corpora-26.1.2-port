@@ -1,6 +1,5 @@
 package corpora.modid.command;
 
-import corpora.modid.Corpora;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.custom.ShellEntity;

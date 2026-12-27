@@ -1,10 +1,8 @@
 package corpora.modid.item;
 
-import corpora.modid.Corpora;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.entity.ModEntities;
 import io.github.apace100.origins.component.OriginComponent;
-import io.github.apace100.origins.origin.Origin;
 import io.github.apace100.origins.registry.ModComponents;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
