@@ -22,7 +22,7 @@
         "change": 0
       }
     },
-    "interval": 40
+    "interval": 1
   },
   "status": {
     "type": "origins:resource",

@@ -4,7 +4,10 @@
   "powers": [
     "uiorigin:recipe",
     "uiorigin:check",
-    "uiorigin:dismount"
+    "uiorigin:dismount",
+    "uiorigin:weak",
+    "uiorigin:strong",
+    "uiorigin:cloud"
   ],
   "unchoosable": true,
   "icon": {
