@@ -21,6 +21,8 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
 import org.jetbrains.annotations.Nullable;
 import org.jspecify.annotations.NonNull;
 
@@ -47,7 +49,7 @@ public class ShellEntity extends Animal {
     }
 
     @Override
-    public boolean isFood(ItemStack stack) {
+    public boolean isFood(@NonNull ItemStack stack) {
         return false;
     }
 
@@ -56,7 +58,7 @@ public class ShellEntity extends Animal {
     }
 
     @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float damage) {
+    public boolean hurtServer(@NonNull ServerLevel level, @NonNull DamageSource source, float damage) {
         if (!this.isSilent()) {
             this.playSound(SoundEvents.IRON_GOLEM_DAMAGE, 1.0F, 1.0F);
         }
@@ -64,7 +66,7 @@ public class ShellEntity extends Animal {
     }
 
     @Override
-    public @Nullable AgeableMob getBreedOffspring(ServerLevel world, AgeableMob entity) {
+    public @Nullable AgeableMob getBreedOffspring(@NonNull ServerLevel world, @NonNull AgeableMob entity) {
         return null;
     }
 
@@ -75,6 +77,32 @@ public class ShellEntity extends Animal {
 
     public void tick() {
         super.tick();
+    }
+
+    @Override
+    protected void addAdditionalSaveData(@NonNull ValueOutput output) {
+        super.addAdditionalSaveData(output);
+
+        for (int i = 0; i < inventory.size(); i++) {
+            ItemStack stack = inventory.get(i);
+
+            if (!stack.isEmpty()) {
+                output.store("Inventory_" + i, ItemStack.CODEC, stack);
+            }
+        }
+    }
+
+    @Override
+    protected void readAdditionalSaveData(@NonNull ValueInput input) {
+        super.readAdditionalSaveData(input);
+
+        for (int i = 0; i < inventory.size(); i++) {
+            inventory.set(
+                    i,
+                    input.read("Inventory_" + i, ItemStack.CODEC)
+                            .orElse(ItemStack.EMPTY)
+            );
+        }
     }
 
     public void storePlayerInventory(Player player) {
@@ -93,35 +121,30 @@ public class ShellEntity extends Animal {
 
 
     public void loadPlayerInventory(Player player) {
-
         for (int i = 0; i < 41; i++) {
-
-            ItemStack moved =
-                    this.inventory.get(i);
+            ItemStack moved = this.inventory.get(i);
 
             player.getInventory().setItem(i, moved);
+            this.inventory.set(i, ItemStack.EMPTY);
         }
-
-        this.inventory.clear();
 
         player.getInventory().setChanged();
         player.containerMenu.broadcastChanges();
     }
 
     public void dropStoredInventory() {
-
-        for (ItemStack stack : this.inventory) {
+        for (int i = 0; i < this.inventory.size(); i++) {
+            ItemStack stack = this.inventory.get(i);
 
             if (!stack.isEmpty()) {
                 this.spawnAtLocation((ServerLevel) this.level(), stack);
+                this.inventory.set(i, ItemStack.EMPTY);
             }
         }
-
-        this.inventory.clear();
     }
 
     @Override
-    public void die(DamageSource source) {
+    public void die(@NonNull DamageSource source) {
         super.die(source);
 
         if (!this.level().isClientSide()) {
@@ -152,7 +175,7 @@ public class ShellEntity extends Animal {
 
 
     @Override
-    public @NonNull InteractionResult mobInteract(Player player, InteractionHand hand) {
+    public @NonNull InteractionResult mobInteract(@NonNull Player player, @NonNull InteractionHand hand) {
         if (this.level().isClientSide()) {
             return InteractionResult.SUCCESS;
         }
@@ -166,7 +189,7 @@ public class ShellEntity extends Animal {
         if (!player.isShiftKeyDown())
         {
             ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
-            teleportHandler.ShellTeleport((ServerPlayer) player, player.level().getServer(), uuid);
+            teleportHandler.ShellTeleport((ServerPlayer) player, uuid);
         }else
         {
             ItemStack stack = player.getItemInHand(hand);

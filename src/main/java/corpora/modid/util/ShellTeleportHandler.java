@@ -6,7 +6,6 @@ import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.custom.ShellEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
-import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
 
@@ -16,7 +15,6 @@ import java.util.UUID;
 public class ShellTeleportHandler {
     public void ShellTeleport(
             ServerPlayer player,
-            MinecraftServer server,
             UUID target
     ) {
 
@@ -55,7 +53,7 @@ public class ShellTeleportHandler {
             player.getInventory().dropAll();
         }
 
-
+        targetShell.loadPlayerInventory(player);
 
         player.teleportTo(
                 targetShell.position().x,
@@ -77,7 +75,8 @@ public class ShellTeleportHandler {
 
         player.setHealth(targetShell.getHealth());
 
-        targetShell.discard();
+
         ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.getName().getString());
+        targetShell.discard();
     }
 }

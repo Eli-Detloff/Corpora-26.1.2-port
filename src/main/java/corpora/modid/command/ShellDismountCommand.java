@@ -31,10 +31,13 @@ public class ShellDismountCommand {
             entity.setCustomName(Component.nullToEmpty(ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get()));
             entity.setHealth(player.getHealth());
             ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());
-            entity.storePlayerInventory(player);
 
-            player.level().addFreshEntity(entity);
-            ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).clear();
+            if (player.level().addFreshEntity(entity)) {
+                entity.storePlayerInventory(player);
+                ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).clear();
+            }
+
+
             player.level().playSound(
                     null,
                     BlockPos.containing(player.position()),
@@ -44,7 +47,7 @@ public class ShellDismountCommand {
                     1.0f
             );
 
-            Component message = Component.literal("NO XP!!! EXITING SHELL").withStyle(ChatFormatting.DARK_RED);
+            Component message = Component.literal("EXITING SHELL").withStyle(ChatFormatting.DARK_RED);
             player.sendSystemMessage(message, true);
 
         }

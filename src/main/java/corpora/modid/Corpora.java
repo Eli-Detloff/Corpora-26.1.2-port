@@ -1,5 +1,7 @@
 package corpora.modid;
 
+import corpora.modid.command.DropInventoryCommand;
+import corpora.modid.command.RemoveXPCommand;
 import corpora.modid.command.ShellDismountCommand;
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.creativemodetab.ModCreativeModeTabs;
@@ -28,6 +30,8 @@ public class Corpora implements ModInitializer {
 
 
         ShellDismountCommand.register();
+        RemoveXPCommand.register();
+        DropInventoryCommand.register();
 
 
     }

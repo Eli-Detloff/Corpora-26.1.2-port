@@ -2,7 +2,6 @@
   "item.corpora.broken_shell": "Broken Shell",
   "item.corpora.shell_item": "Shell",
   "creative.corpora.corpora_item_tab": "Corpora Items",
-  "block.corpora.server_block": "Server Rack",
   "entity.corpora.shell": "Shell",
   "sounds.corpora.server_block_run": "Server Humming",
   "sounds.corpora.shell_power_down": "Networking",
