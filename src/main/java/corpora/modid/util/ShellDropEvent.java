@@ -8,6 +8,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 
+
+/*
+* I need the shells to drop
+* a broken shell when killed, and
+* this is how you do it.
+* */
 public class ShellDropEvent {
     public static void init() {
 

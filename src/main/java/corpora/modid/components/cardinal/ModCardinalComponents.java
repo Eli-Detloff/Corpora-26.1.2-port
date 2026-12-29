@@ -14,12 +14,20 @@ import org.ladysnake.cca.api.v3.entity.EntityComponentFactoryRegistry;
 import org.ladysnake.cca.api.v3.entity.EntityComponentInitializer;
 import org.ladysnake.cca.api.v3.entity.RespawnCopyStrategy;
 
+/*
+ * Registers the CardinalComponents to minecraft.
+ */
+
 public class ModCardinalComponents implements EntityComponentInitializer {
     public static final ComponentKey<CurrentShellComponent> CURRENT_SHELL_COMPONENT = ComponentRegistry
             .getOrCreate(Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "current_shell_component"), CurrentShellComponent.class); //order of these matters for datapack
 
     public static final ComponentKey<ShellOwnerComponent> SHELL_OWNER_COMPONENT = ComponentRegistry
             .getOrCreate(Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "shell_owner_component"), ShellOwnerComponent.class);
+
+    public static void register() {
+        Corpora.LOGGER.info("Registering ModCardinalComponents");
+    }
 
     @Override
     public void registerEntityComponentFactories(EntityComponentFactoryRegistry registry) {
@@ -33,9 +41,5 @@ public class ModCardinalComponents implements EntityComponentInitializer {
 
         //player
         registry.registerForPlayers(CURRENT_SHELL_COMPONENT, player -> new MyCurrentShellComponent(), RespawnCopyStrategy.NEVER_COPY);
-    }
-
-    public static void register() {
-        Corpora.LOGGER.info("Registering ModCardinalComponents");
     }
 }

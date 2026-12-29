@@ -8,6 +8,9 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.resources.Identifier;
 
+/*
+* Renders things.
+* */
 public class ShellRenderer extends MobRenderer<ShellEntity, ShellEntityRenderState, ShellModel> {
 
     private static final Identifier TEXTURE_LOCATION = Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "textures/entity/shell/doll.png");

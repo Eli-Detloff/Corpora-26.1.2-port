@@ -6,6 +6,11 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import java.util.UUID;
 
+/*
+* Used by the ShellEntity to make sure
+* it only allows its creator to
+* control it.
+*/
 public class MyShellOwnerComponent implements ShellOwnerComponent {
     private UUID owner;
 

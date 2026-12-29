@@ -4,7 +4,6 @@ import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.entity.ModEntities;
 import corpora.modid.entity.custom.ShellEntity;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
-import net.minecraft.ChatFormatting;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.core.BlockPos;
@@ -15,8 +14,14 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffectInstance;
 
+/*
+ * Part of the CORE system.
+ * Used for leaving a body at any point, and is
+ * responsible for creating the new body and
+ * syncing player stats.
+ */
 public class ShellDismountCommand {
-    public static int execute(CommandSourceStack ctx){
+    public static int execute(CommandSourceStack ctx) {
         ServerPlayer player = ctx.getPlayer();
         assert player != null;
 
@@ -24,6 +29,7 @@ public class ShellDismountCommand {
             ShellEntity entity =
                     new ShellEntity(ModEntities.SHELL, player.level());
 
+            //Set position and rotations
             entity.setPosRaw(player.getX(), player.getY(), player.getZ());
             entity.setYRot(player.getYRot());
             entity.setXRot(player.getXRot());
@@ -32,29 +38,30 @@ public class ShellDismountCommand {
 
 
             entity.setHealth(player.getHealth());
+
+            //Transfer effects
             for (MobEffectInstance effect : player.getActiveEffects()) {
                 entity.addEffect(new MobEffectInstance(effect));
             }
-            player.removeAllEffects();
-            // Check if the original entity is on fire
+            player.removeAllEffects(); //clear effects from player for consistency
+
+            //Transfer fire if player is on fire
             if (player.isOnFire()) {
-                // Transfer remaining fire duration
                 entity.setRemainingFireTicks(player.getRemainingFireTicks());
                 player.clearFire();
             }
 
-
+            //Set body owner to player and set its name to the saved player component
             entity.setCustomName(Component.nullToEmpty(ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get()));
-
             ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());
 
+            //Store player inventory and clear player current shell only if the entity spawns correctly
             if (player.level().addFreshEntity(entity)) {
                 entity.storePlayerInventory(player);
                 ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).clear();
             }
 
-
-
+            //Sound :)
             player.level().playSound(
                     null,
                     BlockPos.containing(player.position()),
@@ -63,18 +70,10 @@ public class ShellDismountCommand {
                     0.5f,
                     1.0f
             );
-
-            Component message = Component.literal("EXITING SHELL").withStyle(ChatFormatting.DARK_RED);
-            player.sendSystemMessage(message, true);
-
         }
 
         return 0;
     }
-
-
-
-
 
 
     public static void register() {

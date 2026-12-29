@@ -14,6 +14,7 @@ import java.util.function.Function;
 
 /*
  * Credit to https://www.youtube.com/@ModdingByKaupenjoe
+ * Really good tutorials and got me into modding.
  * */
 public class ModItems {
 

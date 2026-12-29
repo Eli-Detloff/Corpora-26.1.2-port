@@ -2,7 +2,7 @@ package corpora.modid.entity.custom;
 
 import corpora.modid.components.cardinal.ModCardinalComponents;
 import corpora.modid.item.ModItems;
-import corpora.modid.util.ShellTeleportHandler;
+import corpora.modid.util.ShellTransferHandler;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
@@ -28,7 +28,10 @@ import org.jspecify.annotations.NonNull;
 
 /*
  * The entity you "swap" with.
- * Can be picked up and carries name/inventory from player when swapped to/from
+ * Can be picked up and carries name/inventory from player when swapped to/from.
+ * It drops all items if picked up.
+ * Was a robot shell, now it's a Doll because I
+ * can't stay thematically consistent.
  * */
 
 
@@ -186,18 +189,14 @@ public class ShellEntity extends Animal {
         }
 
         // Must be sneaking
-        if (!player.isShiftKeyDown())
-        {
-            ShellTeleportHandler teleportHandler = new ShellTeleportHandler();
+        if (!player.isShiftKeyDown()) {
+            ShellTransferHandler teleportHandler = new ShellTransferHandler();
             teleportHandler.ShellTeleport((ServerPlayer) player, uuid);
-        }else
-        {
+        } else {
             ItemStack stack = player.getItemInHand(hand);
 
             // Must be empty hand
             if (!stack.isEmpty()) return InteractionResult.PASS;
-
-
 
 
             ItemStack egg = new ItemStack(ModItems.DOLL_ITEM);
@@ -215,9 +214,6 @@ public class ShellEntity extends Animal {
 
             this.discard();
         }
-
-
-
 
 
         return super.mobInteract(player, hand);

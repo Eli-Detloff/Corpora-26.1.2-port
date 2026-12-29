@@ -12,7 +12,7 @@ import net.minecraft.world.item.ItemStack;
 
 /*
  * Credit to https://www.youtube.com/@ModdingByKaupenjoe
- * */
+*/
 public class ModCreativeModeTabs {
 
     public static final CreativeModeTab CORPORA_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,

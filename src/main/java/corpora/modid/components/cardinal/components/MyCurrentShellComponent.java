@@ -5,6 +5,10 @@ import corpora.modid.components.cardinal.interfaces.CurrentShellComponent;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
+/*
+* Component keeps the name of the body you are
+* Piloting so it stays consistent when dismounting
+*/
 public class MyCurrentShellComponent implements CurrentShellComponent {
     private String name = null;
     private Boolean HasShell = false;

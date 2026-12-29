@@ -12,8 +12,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 
 import java.util.UUID;
 
-
-public class ShellTeleportHandler {
+/*
+* The other script that is CORE to the mod.
+* This handles transfering between one body and another.
+* It has to handle the case of having and not
+* having a body when you swap.
+* */
+public class ShellTransferHandler {
     public void ShellTeleport(
             ServerPlayer player,
             UUID target
@@ -68,7 +73,6 @@ public class ShellTeleportHandler {
                 targetShell.position().y,
                 targetShell.position().z
         );
-
 
 
         player.setHealth(targetShell.getHealth());

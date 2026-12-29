@@ -24,6 +24,16 @@ import org.jetbrains.annotations.NotNull;
 
 import java.util.Objects;
 
+/*
+* So confusingly this is a doll now, but that's just on the surface.
+* It stays a shell in the code cuz I am
+* NOT changing all those variable names.
+*
+* Perhaps one day.
+*
+* This is the item that spawns the shell entity, and the one
+* that is crafted.
+* */
 public class ShellItem extends Item {
 
     public ShellItem(Properties settings) {

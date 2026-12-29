@@ -9,6 +9,13 @@ import net.minecraft.client.model.geom.PartPose;
 import net.minecraft.client.model.geom.builders.*;
 import net.minecraft.resources.Identifier;
 
+/*
+* I ended up using a but of AI here to convert the
+* file so it works with a human skin. I did it awhile
+* ago so I don't remember what the exact issue was, but
+* it was pretty annoying. Something to do with block bench.
+*/
+
 public class ShellModel extends EntityModel<ShellEntityRenderState> {
 
     public static final ModelLayerLocation LAYER_LOCATION =

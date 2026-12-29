@@ -6,8 +6,13 @@ import net.minecraft.commands.Commands;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 
+
+/*
+ * Because the Origins mod only lets you subtract levels instead of points,
+ * I did it myself.
+ */
 public class RemoveXPCommand {
-    public static int execute(CommandSourceStack ctx){
+    public static int execute(CommandSourceStack ctx) {
         ServerPlayer player = ctx.getPlayer();
         assert player != null;
 
@@ -15,11 +20,6 @@ public class RemoveXPCommand {
 
         return 0;
     }
-
-
-
-
-
 
     public static void register() {
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> dispatcher.register(

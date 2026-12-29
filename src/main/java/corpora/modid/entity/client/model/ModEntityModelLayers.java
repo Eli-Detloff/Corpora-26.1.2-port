@@ -5,6 +5,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.ModelLayerRegistry;
 import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.resources.Identifier;
 
+/*
+* Fun requirment for models. Pretty by the books.
+* */
 public class ModEntityModelLayers {
     public static final ModelLayerLocation SHELL_LAYER = createMain("shell_layer");
 

@@ -12,10 +12,14 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 
+/*
+* Make my monster grow!!!!
+* or ya know, just exist.
+* */
 public class ModEntities {
 
     public static final EntityType<ShellEntity> SHELL = register(
-            EntityType.Builder.<ShellEntity>of(ShellEntity::new, MobCategory.MISC)
+            EntityType.Builder.of(ShellEntity::new, MobCategory.MISC)
                     .sized(0.6f, 1.8f)
     );
 
