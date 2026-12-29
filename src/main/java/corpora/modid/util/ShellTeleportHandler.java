@@ -8,6 +8,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
 
 import java.util.UUID;
 
@@ -17,12 +18,6 @@ public class ShellTeleportHandler {
             ServerPlayer player,
             UUID target
     ) {
-
-
-
-
-
-        player.sendSystemMessage(Component.literal("Transfering..."));
 
 
         //find selected shell and load data
@@ -49,11 +44,24 @@ public class ShellTeleportHandler {
             entity.storePlayerInventory(player);
 
             player.level().addFreshEntity(entity);
+
+
+            for (MobEffectInstance effect : player.getActiveEffects()) {
+                entity.addEffect(new MobEffectInstance(effect));
+            }
+            player.removeAllEffects();
+            if (player.isOnFire()) {
+                // Transfer remaining fire duration
+                entity.setRemainingFireTicks(player.getRemainingFireTicks());
+                player.clearFire();
+            }
+
         } else {
             player.getInventory().dropAll();
         }
 
         targetShell.loadPlayerInventory(player);
+
 
         player.teleportTo(
                 targetShell.position().x,
@@ -62,6 +70,8 @@ public class ShellTeleportHandler {
         );
 
 
+
+        player.setHealth(targetShell.getHealth());
 
         player.level().playSound(
                 null,
@@ -73,8 +83,14 @@ public class ShellTeleportHandler {
         );
 
 
-        player.setHealth(targetShell.getHealth());
+        for (MobEffectInstance effect : targetShell.getActiveEffects()) {
+            player.addEffect(new MobEffectInstance(effect));
+        }
 
+        if (targetShell.isOnFire()) {
+            // Transfer remaining fire duration
+            player.setRemainingFireTicks(targetShell.getRemainingFireTicks());
+        }
 
         ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).set(targetShell.getName().getString());
         targetShell.discard();

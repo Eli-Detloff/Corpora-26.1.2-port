@@ -2,7 +2,7 @@
 {
     "type": "origins:multiple",
     "name": "Incorporeal",
-    "description": "You used up your body years ago, and now your spirit is all that remains. You can fly at amazing speeds and phase through blocks, but struggle to interact with the world. You can rapidly burn energy to enter a physical state temporarily.",
+    "description": "You used up your body years ago, and now your spirit is all that remains. You can fly at amazing speeds and phase through blocks, but struggle to interact with the world. You can rapidly burn energy to temporarily enter a physical state.",
 
     "world_toggle": {
         "type": "origins:resource",

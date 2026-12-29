@@ -13,6 +13,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.server.permissions.Permissions;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.effect.MobEffectInstance;
 
 public class ShellDismountCommand {
     public static int execute(CommandSourceStack ctx){
@@ -28,17 +29,30 @@ public class ShellDismountCommand {
             entity.setXRot(player.getXRot());
             entity.setYBodyRot(player.getVisualRotationYInDegrees());
             entity.setYHeadRot(player.getYHeadRot());
-            entity.setNoAi(true);
+
+
+            entity.setHealth(player.getHealth());
+            for (MobEffectInstance effect : player.getActiveEffects()) {
+                entity.addEffect(new MobEffectInstance(effect));
+            }
+            player.removeAllEffects();
+            // Check if the original entity is on fire
+            if (player.isOnFire()) {
+                // Transfer remaining fire duration
+                entity.setRemainingFireTicks(player.getRemainingFireTicks());
+                player.clearFire();
+            }
 
 
             entity.setCustomName(Component.nullToEmpty(ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get()));
-            entity.setHealth(player.getHealth());
+
             ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());
 
             if (player.level().addFreshEntity(entity)) {
                 entity.storePlayerInventory(player);
                 ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).clear();
             }
+
 
 
             player.level().playSound(

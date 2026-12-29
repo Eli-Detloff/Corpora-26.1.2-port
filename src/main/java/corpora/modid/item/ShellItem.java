@@ -92,7 +92,7 @@ public class ShellItem extends Item {
                 if (itemStack.getCustomName() != null) {
                     entity.setCustomName(itemStack.getCustomName());
                 } else {
-                    entity.setCustomName(Component.literal("Shell"));
+                    entity.setCustomName(Component.literal("Doll"));
                 }
             }
 
