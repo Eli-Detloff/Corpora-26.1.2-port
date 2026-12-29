@@ -1,8 +1,8 @@
 {
-  "item.corpora.broken_shell": "Broken Shell",
-  "item.corpora.shell_item": "Shell",
+  "item.corpora.ripped_doll": "Ripped Doll",
+  "item.corpora.doll_item": "Voodoo Doll",
   "creative.corpora.corpora_item_tab": "Corpora Items",
-  "entity.corpora.shell": "Shell",
+  "entity.corpora.shell": "Doll",
   "sounds.corpora.server_block_run": "Server Humming",
   "sounds.corpora.shell_power_down": "Networking",
   "sounds.corpora.shell_power_up": "Transfer"

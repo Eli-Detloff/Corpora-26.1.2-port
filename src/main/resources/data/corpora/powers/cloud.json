@@ -1,0 +1,11 @@
+{
+    "name":"Soul",
+    "description":"Your souls is all that remains of you, and you have learned how to use it to its fullest. You can access a small space to store items when incorporeal that follows you between bodies and is not lost on death.",
+    "type": "origins:inventory",
+    "title": "Soul Storage",
+    "container_type": "hopper",
+    "drop_on_death": false,
+    "key": {
+        "key": "key.loadToolbarActivator"
+    }
+}

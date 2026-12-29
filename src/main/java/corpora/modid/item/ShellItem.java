@@ -40,7 +40,7 @@ public class ShellItem extends Item {
             assert context.getPlayer() != null;
             OriginComponent component = ModComponents.ORIGIN.get(context.getPlayer());
 
-            Identifier myOriginId = Identifier.fromNamespaceAndPath("uiorigin", "ui_origin");
+            Identifier myOriginId = Identifier.fromNamespaceAndPath("corpora", "corpora");
 
             boolean result = component.getOrigins()
                     .values()

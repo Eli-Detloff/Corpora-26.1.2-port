@@ -17,8 +17,8 @@ import java.util.function.Function;
  * */
 public class ModItems {
 
-    public static final Item BROKEN_SHELL = registerItem("broken_shell", Item::new);
-    public static final Item SHELL_ITEM = registerItem("shell_item", ShellItem::new);
+    public static final Item RIPPED_DOLL = registerItem("ripped_doll", Item::new);
+    public static final Item DOLL_ITEM = registerItem("doll_item", ShellItem::new);
 
 
     public static Item registerItem(String name, Function<Item.Properties, Item> function) {
@@ -31,7 +31,7 @@ public class ModItems {
         Corpora.LOGGER.info("registering mod items for + " + Corpora.MOD_ID);
 
         CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.INGREDIENTS).register(output -> {
-            output.accept(BROKEN_SHELL);
+            output.accept(RIPPED_DOLL);
         });
 
     }

@@ -28,6 +28,9 @@ public class ShellDismountCommand {
             entity.setXRot(player.getXRot());
             entity.setYBodyRot(player.getVisualRotationYInDegrees());
             entity.setYHeadRot(player.getYHeadRot());
+            entity.setNoAi(true);
+
+
             entity.setCustomName(Component.nullToEmpty(ModCardinalComponents.CURRENT_SHELL_COMPONENT.get(player).get()));
             entity.setHealth(player.getHealth());
             ModCardinalComponents.SHELL_OWNER_COMPONENT.get(entity).set(player.getUUID());

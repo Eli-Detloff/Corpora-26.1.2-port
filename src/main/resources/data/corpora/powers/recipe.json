@@ -1,0 +1,51 @@
+{
+  "name": "Body Builder",
+  "description": "You can craft a body to ground you in this world, and repair it when it gets damaged.",
+  "hidden": false,
+  "type": "origins:multiple",
+  "shell": {
+    "type": "origins:recipe",
+    "recipe": {
+      "id": "origins:recipe/shell_crafting",
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "C#C",
+        "#.#",
+        "C#C"
+      ],
+      "key": {
+        "#": [
+          "minecraft:leather"
+        ],
+        "C": [
+          "minecraft:iron_ingot"
+        ],
+        ".": [
+          "minecraft:diamond"
+        ]
+      },
+      "result": "corpora:doll_item"
+    }
+  },
+  "shell_broken": {
+    "type": "origins:recipe",
+    "recipe": {
+      "id": "origins:recipe/shell_repair_crafting",
+      "type": "minecraft:crafting_shaped",
+      "pattern": [
+        "###",
+        "#.#",
+        "###"
+      ],
+      "key": {
+        "#": [
+          "minecraft:string"
+        ],
+        ".": [
+          "corpora:ripped_doll"
+        ]
+      },
+      "result": "corpora:doll_item"
+    }
+  }
+}

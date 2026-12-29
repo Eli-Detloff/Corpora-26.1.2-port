@@ -17,11 +17,11 @@ public class ModCreativeModeTabs {
 
     public static final CreativeModeTab CORPORA_ITEM_TAB = Registry.register(BuiltInRegistries.CREATIVE_MODE_TAB,
             Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "corpora_item_tab"),
-            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.BROKEN_SHELL))
+            FabricCreativeModeTab.builder().icon(() -> new ItemStack(ModItems.DOLL_ITEM))
                     .title(Component.translatable("creative.corpora.corpora_item_tab"))
                     .displayItems((parameters, output) -> {
-                        output.accept(ModItems.BROKEN_SHELL);
-                        output.accept(ModItems.SHELL_ITEM);
+                        output.accept(ModItems.RIPPED_DOLL);
+                        output.accept(ModItems.DOLL_ITEM);
                     })
 
 

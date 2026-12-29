@@ -1,6 +1,6 @@
 {
   "origins": [
-    "uiorigin:ui_origin"
+    "corpora:corpora"
   ],
   "enabled": true
 }

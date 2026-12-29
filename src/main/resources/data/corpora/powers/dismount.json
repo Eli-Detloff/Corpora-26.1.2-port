@@ -8,7 +8,7 @@
     "interval": 30,
     "condition":{
         "type": "origins:resource",
-        "resource": "uiorigin:check_status",
+        "resource": "corpora:check_status",
         "comparison": "==",
         "compare_to": 1
     }

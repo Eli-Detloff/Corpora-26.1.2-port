@@ -1,0 +1,42 @@
+{
+    "name":"Corporeal",
+    "description":"You regain physical form when posesing a body, but it comes at a slow energy cost. All Items stay within this body, and it is damaged upon death.",
+    "type": "origins:multiple",
+
+    "leave_shell":{
+        "type": "origins:active_self",
+        "entity_action": {
+            "type": "origins:execute_command",
+            "command": "corpora_dismount"
+        },
+        "cooldown": 1,
+        "hud_render": {
+            "should_render": false
+        },
+        "key": {
+            "key":"key.origins.primary_active"
+        },
+        "condition":{
+            "type": "origins:resource",
+            "resource": "corpora:check_status",
+            "comparison": "==",
+            "compare_to": 1
+        }
+    },
+
+
+    "shell_cost":{
+        "type": "origins:action_over_time",
+        "entity_action": {
+            "type": "origins:execute_command",
+            "command": "corpora_removexp"
+        },
+        "interval": 600,
+        "condition":{
+            "type": "origins:resource",
+            "resource": "*:*_boost_toggle",
+            "comparison": "==",
+            "compare_to": 1
+        }
+    }
+}

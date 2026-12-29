@@ -10,7 +10,7 @@ import net.minecraft.resources.Identifier;
 
 public class ShellRenderer extends MobRenderer<ShellEntity, ShellEntityRenderState, ShellModel> {
 
-    private static final Identifier TEXTURE_LOCATION = Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "textures/entity/shell/robot.png");
+    private static final Identifier TEXTURE_LOCATION = Identifier.fromNamespaceAndPath(Corpora.MOD_ID, "textures/entity/shell/doll.png");
 
     public ShellRenderer(EntityRendererProvider.Context context) {
         super(context, new ShellModel(context.bakeLayer(ModEntityModelLayers.SHELL_LAYER)), 0.6f);

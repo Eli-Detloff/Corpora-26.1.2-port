@@ -150,7 +150,7 @@ public class ShellEntity extends Animal {
         if (!this.level().isClientSide()) {
             dropStoredInventory();
 
-            ItemStack brokenShell = new ItemStack(ModItems.BROKEN_SHELL);
+            ItemStack brokenShell = new ItemStack(ModItems.RIPPED_DOLL);
             ItemEntity itemEntity = new ItemEntity(
                     this.level(),
                     this.getX(),
@@ -200,7 +200,7 @@ public class ShellEntity extends Animal {
 
 
 
-            ItemStack egg = new ItemStack(ModItems.SHELL_ITEM);
+            ItemStack egg = new ItemStack(ModItems.DOLL_ITEM);
 
             egg.set(DataComponents.CUSTOM_NAME, this.getCustomName());
 

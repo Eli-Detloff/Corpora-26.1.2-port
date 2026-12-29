@@ -25,7 +25,7 @@ public class ShellDropEvent {
             }
 
             // Create broken robot item
-            ItemStack brokenShell = new ItemStack(ModItems.BROKEN_SHELL);
+            ItemStack brokenShell = new ItemStack(ModItems.RIPPED_DOLL);
 
 
             // Drop at death location
